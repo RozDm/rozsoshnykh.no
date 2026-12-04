@@ -4,7 +4,7 @@ Loads with any file under `content/`. Read it too before changing the blog
 code (`lib/server/blog.ts`, `lib/server/markdown.ts`, `lib/server/post-images.ts`, `lib/shared/tags.ts`,
 `data/tags.ts`, `scripts/build-diagrams.mjs`). Site-wide rules: the root
 `CLAUDE.md`. A new post or a publish: the `/new-post` skill. Posts stay in this
-public repository (owner's call, `docs/decisions.md`).
+public repository (`docs/decisions.md`).
 
 - Posts: `content/blog/${lang}/${slug}.md` — Norwegian in `nb/`, English in
   `en/` with `translationOf: <norwegian slug>`; one

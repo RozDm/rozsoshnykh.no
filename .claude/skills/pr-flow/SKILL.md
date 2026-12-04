@@ -25,9 +25,10 @@ One thing per call, minimal output:
 
 - Open it ready with squash auto-merge. To hold one: a draft without
   auto-merge.
-- The GitHub MCP tool appends a Claude footer to the PR body: remove it
-  (`update_pull_request`). The squash message comes from the commits, so
-  `main`'s history stays clean either way.
+- Write no Claude footer of your own in a PR body or comment. The platform
+  appends a Claude Code footer to every PR write; sessions can't remove it
+  and leave it (no PATCH loops, no empty commits). `authors` checks commits
+  only.
 - Don't arm `send_later`: green `check` auto-merges in minutes and the PR
   subscription wakes the session on anything red.
 - After the merge look at the deploy run once: its smoke step is the real

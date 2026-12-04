@@ -76,7 +76,7 @@
     // Serves only /.well-known/mta-sts.txt; the edge 301s the rest to the apex.
     { "pattern": "mta-sts.rozsoshnykh.no", "custom_domain": true }
   ],
-  // The site lives on rozsoshnykh.no only (owner's call, 2026-10-22): no
+  // The site lives on rozsoshnykh.no only (by design, 2026-10-22): no
   // workers.dev twin of it, and no per-version preview URLs — a version URL
   // runs that (possibly old) version against the production D1/KV/mail, past
   // protections added since. Both off explicitly, so no deploy turns them on.

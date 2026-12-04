@@ -17,7 +17,8 @@ model: `docs/reference/ci.md` (workflows: `ci.yml`, `deploy.yml`,
   `production`, installs with `npm ci --ignore-scripts` and no npm cache; no
   `pull_request_target`, no `workflow_run`, no write scope
   (`tests/repo/workflows.test.ts` enforces). "Required reviewers" stays off
-  (owner's call): don't re-propose.
+  is settled: deploys are gated by `check`, smoke tests and automatic
+  rollback instead of a manual approval.
 - Every action is pinned to a full commit SHA plus a release comment (test).
 - Jobs install through `.github/actions/setup` (after checkout): setup-node
   from `.nvmrc` + `npm ci`. Its defaults (no cache, `--ignore-scripts`) are
@@ -42,18 +43,22 @@ model: `docs/reference/ci.md` (workflows: `ci.yml`, `deploy.yml`,
   if a bot setting would block search engines or CI. A `403` carrying
   `X-Frame-Options: SAMEORIGIN` is Cloudflare's, not the site's.
 - `status-watchdog.yml` runs outside Cloudflare on `7,22,37,52 * * * *`; an
-  external uptime monitor was declined: don't re-propose. GitHub disables
+  external uptime monitor was declined (settled). GitHub disables
   schedules after 60 days idle: re-enable in the Actions tab.
-- Only the owner is in `main`'s history: a squash credits every other PR
-  commit author as a co-author, and the Contributors box counts co-authors.
-  `authors` (`ci.yml`) fails a PR with a commit not authored by the owner or
-  carrying a `Co-authored-by` line, so a Dependabot PR is never merged.
-  A session redoes the bump on its own branch from `main` (`npm install`,
-  never a cherry-pick, merge or rebase of Dependabot's commit; #39 did that)
-  and Dependabot closes its PR itself. The wrangler bump needs
-  `npm run cf-typegen`, the Playwright bump the `ci.yml` tag and digest.
-  Every npm semver-major is ignored. A weekly unattended session for this was
-  declined: don't re-propose.
+- Only the owner is in `main`'s history: one accountable author for every
+  change (`README.md` states that the code is written in Claude Code
+  sessions), and a squash credits every other PR commit author as a
+  co-author. `authors` (`ci.yml`) fails a PR with a commit not authored by
+  the owner or carrying a `Co-authored-by` line, so a Dependabot PR is never
+  merged. A session redoes the bump on its own branch from `main`
+  (`npm install`, never a cherry-pick, merge or rebase of Dependabot's
+  commit) so the lockfile, the regenerated types (`npm run cf-typegen`) and
+  the `ci.yml` image tag and digest (the Playwright bump) change together in
+  one commit; Dependabot closes its PR itself. Every npm semver-major is
+  ignored. A weekly unattended session for this was declined (settled).
+  `authors` checks commits only. Sessions write no footer of their own in PR
+  bodies or comments; the platform appends a Claude Code footer to every PR
+  write, which sessions can't remove and leave alone (no PATCH loops).
 - Repo settings (auto-merge, delete head branches, no Wikis/Projects, CodeQL,
   push protection, About box) are owner-only; a session can't switch them.
 - A workflow, skill or hook change updates `docs/reference/ci.md` in the PR.

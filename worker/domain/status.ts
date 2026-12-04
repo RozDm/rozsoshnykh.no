@@ -11,10 +11,9 @@ export interface Monitor {
 // Endpoints the uptime cron checks. Add your own services here.
 // Checked with plain fetch; never the site itself (a Worker can't fetch its
 // own public URL — Cloudflare blocks the loop).
-// NetBox's address — an admin login on a random subdomain — comes from the
-// NETBOX_URL secret, not this public repo (the git history still has it: MFA
-// is what guards it). Grafana's is derivable from the name, so it stays here.
-// Without the secret NetBox is skipped, not reported down.
+// NetBox's address comes from the NETBOX_URL secret, not this public repo.
+// Grafana's is derivable from the name, so it stays here. Without the secret
+// NetBox is skipped, not reported down.
 export function monitors(env: { NETBOX_URL?: string }): Monitor[] {
   return [
     ...(env.NETBOX_URL ? [{ name: 'NetBox', url: env.NETBOX_URL }] : []),
@@ -43,9 +42,9 @@ export interface MonitorResult extends PublicMonitorResult {
 // by monitor name, so the dashboard draws an uptime bar per service.
 
 // What the public snapshot (KV → /api/status → dashboard) carries per
-// monitor: no URL. The monitored hosts include an admin panel (NetBox), and
-// publishing its address on the front page only hands it to password
-// sprayers. The URL stays in the cron's own results for the alert mails.
+// monitor: no URL. Monitored addresses are internal, and publishing them on
+// the front page only hands them to scanners. The URL stays in the cron's own
+// results for the alert mails.
 // PublicMonitorResult and StatusData: worker/api-types.ts.
 
 function isHistoryEntry(value: unknown): value is HistoryEntry {

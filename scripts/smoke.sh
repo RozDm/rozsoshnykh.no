@@ -195,7 +195,7 @@ echo "sample posts ($([ -f out/feed.xml ] && echo build || echo live)): ${NB_POS
 
 echo "== Pages =="
 # Home asserts noindex too: the soft launch must not accidentally start
-# getting indexed before launch. Launch (owner's word only) flips this check,
+# getting indexed before launch. Launch (only on the owner's explicit instruction) flips this check,
 # robots.index in app/layout.tsx and the e2e test "pre-launch: every page
 # tells search engines noindex" together.
 check "home"        "$BASE/"                 200 "Dmytro Rozsoshnykh" "Driftsstatus" 'name="robots" content="noindex' '<html lang="nb"'

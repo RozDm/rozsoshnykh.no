@@ -174,8 +174,7 @@ Lets through on purpose: would-be pages and cheap 404s (`/login`,
 (`.php`, dotfiles still blocked): 251 of a 313-path corpus (old rule 166).
 Listed extensions are blocked everywhere: serve downloads from one exempted
 folder. Only the dry run proves Free accepts it. Rollback: the run prints the
-expression it replaces (the pre-2026-10-17 rule: this file's git history);
-the next run restores the file's.
+expression it replaces; the next run restores the file's.
 
 ## Rate limiting on Free
 

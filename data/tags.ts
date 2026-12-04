@@ -77,8 +77,8 @@ export const STANDARD_TAGS = [
   'SRE',
 ] as const
 
-// Topic pages search engines may index, as canonical tags. Owner's call
-// (2026-10-23): a tag page goes in ONLY on the owner's explicit command —
+// Topic pages search engines may index, as canonical tags. By design
+// (`docs/decisions.md`): a tag page goes in ONLY on the owner's explicit instruction —
 // never automatically, whatever its post count. Every other tag page is
 // noindex and out of the sitemap (lib/server/blog.ts isTagIndexed); its links work.
 export const INDEXED_TAGS: readonly string[] = []

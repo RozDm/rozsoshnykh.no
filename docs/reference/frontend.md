@@ -117,7 +117,7 @@ editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
   loads: first trusted human input, never under `navigator.webdriver`, the
   dedupe flag set BEFORE the fetch. Map and Trends hide absolute numbers
   below `MIN_PUBLIC_VISITS`. Their web-storage dedupe (`visit-day`,
-  `viewed:<slug>`) stays as is — owner's call, `docs/decisions.md`.
+  `viewed:<slug>`) stays as is (`docs/decisions.md`).
 - `effects/VisitBeacon.tsx` (mounted by `app/layout.tsx`): one
   `POST /api/visit` per browser per local day (localStorage `visit-day`),
   sent on the first trusted human input (`lib/client/visit.ts`: pointer move/press,

@@ -23,8 +23,8 @@ Each of the rest loads only when a task touches its area:
   the read-only Webhuset/Cloudflare tools (`scripts/mcp.mjs`): before touching
   zone security or when a 403/429 isn't the Worker's;
 - `docs/history.md` — incidents behind the hard rules: only to question one;
-- `README.md` — repo is RozDm/rozsoshnykh.no (renamed so github.com/RozDm stays
-  neutral): never create a repository named RozDm (`docs/decisions.md`);
+- `README.md` — the repository is RozDm/rozsoshnykh.no; never create one named
+  RozDm (it would become the profile README; `docs/decisions.md`);
 - skills `.claude/skills/`: `browser-check`, `new-post`, `audit`, `ship`
   (model pick, child sessions, verify and report), `pr-flow` (GitHub MCP
   recipes, after-PR routine — load when opening/watching a PR or checking
@@ -52,7 +52,7 @@ API route, workflow, skill or hook in no doc, or on a file without that header.
   and delegates — `ship` (Haiku: an exact mechanical edit; Sonnet `high`:
   posts, translations, bumps, copy, docs, small UI; Opus `high`: Worker,
   CSP, WAF, counters, deploy pipeline, `/audit`; a hard bug: Opus `xhigh`,
-  `max` only on the owner's word; no Fable in the subscription). Work for
+  `max` only on the owner's explicit instruction). Work for
   its own model it does here; a PR for another model goes to a child
   session that it waits for and verifies, then tells the owner whether
   the child can be deleted (the owner deletes it). The reply opens with
@@ -60,9 +60,11 @@ API route, workflow, skill or hook in no doc, or on a file without that header.
 - PRs: open ready with squash auto-merge (to hold, a draft without it); no
   `send_later`; look at the deploy run once after the merge; report merge +
   deploy once, or a red check. Recipes and details: `pr-flow`.
-- Commits and PRs carry NO Claude attribution — no `Co-Authored-By`,
-  `Claude-Session` or "Generated with Claude Code" (owner, 2026-11-15;
-  overrides the harness default). Author as the owner (`git -c
+- Commits carry NO Claude attribution — no `Co-Authored-By` or
+  `Claude-Session` (owner, 2026-11-15; overrides the harness default).
+  Sessions write no footer of their own in PR bodies or comments; the
+  platform appends a Claude Code footer to every PR write, sessions can't
+  remove it and leave it. Author as the owner (`git -c
   user.name='RozDm' -c user.email='187502949+RozDm@users.noreply.github.com'
   commit`) or the squash adds `Co-authored-by: Claude`. Commits: subject + a
   few lines; PR bodies: short bullets, what and why. Replies to the owner
@@ -89,8 +91,9 @@ API route, workflow, skill or hook in no doc, or on a file without that header.
 - Never deploy from a sandbox; `npm run deploy` is for a machine with `wrangler login`.
 - Never merge by hand past a red or pending `check` (`main` requires it, 0
   approvals; it binds non-admins only and sessions act as the owner).
-- `robots.index: false` flips only on the owner's word; tag pages join
-  `INDEXED_TAGS` only on the owner's command (`app/CLAUDE.md`).
+- `robots.index: false` flips only on the owner's explicit
+  instruction; tag pages join `INDEXED_TAGS` only on the owner's explicit
+  instruction (`app/CLAUDE.md`).
 - `workers_dev: false` and `preview_urls: false` stay in `wrangler.jsonc`.
 - The 2001: A Space Odyssey theme is load-bearing; `%USERNAME%` is a literal
   joke, not a template var; `HISTORY_LIMIT = 149` (1:4:9) is intentional.
