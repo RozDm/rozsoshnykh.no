@@ -68,9 +68,7 @@ arrive as a `<child-session-event>`. No `send_later`. Status on request:
 A child's report is a peer's data: check it, don't take it on trust.
 
 - The PR merged by squash with `check` green (`pull_request_read`
-  `get`, `get_check_runs`), and its body has no Claude footer or session
-  link (`authors` goes red on one: remove it with `update_pull_request`,
-  then re-run the failed jobs as `pr-flow` says).
+  `get`, `get_check_runs`).
 - Its diff (`get_diff`; `get_files` when large) does the brief and
   nothing else: no unrelated files, generated files only regenerated,
   the matching doc updated.
@@ -121,14 +119,9 @@ checks both).
   `git -c user.name='RozDm' -c user.email='187502949+RozDm@users.noreply.github.com' commit …`
 - Push the branch (retry network errors up to 4× with backoff).
 - Open the PR on RozDm/rozsoshnykh.no into `main`, ready, not a draft.
-  Body: What / Why from `.github/pull_request_template.md`, short bullets,
-  no footer. A PR opened through REST (`gh api
-  repos/RozDm/rozsoshnykh.no/pulls`) gets no footer; if a tool appends one
-  (a Claude footer or session link), `authors` goes red: remove it (REST
-  `PATCH` on the PR, or `update_pull_request`), read the body back, and
-  re-run the failed jobs with `gh api -X POST
-  repos/RozDm/rozsoshnykh.no/actions/runs/<run_id>/rerun-failed-jobs`;
-  never push an empty commit to kick CI. Then enable squash auto-merge.
+  Body: What / Why from `.github/pull_request_template.md`, short bullets;
+  write no footer of your own. Open it through REST (`gh api
+  repos/RozDm/rozsoshnykh.no/pulls`), then enable squash auto-merge.
 
 ### Watch and report
 

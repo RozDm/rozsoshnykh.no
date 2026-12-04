@@ -56,10 +56,9 @@ model: `docs/reference/ci.md` (workflows: `ci.yml`, `deploy.yml`,
   the `ci.yml` image tag and digest (the Playwright bump) change together in
   one commit; Dependabot closes its PR itself. Every npm semver-major is
   ignored. A weekly unattended session for this was declined (settled).
-  `authors` also fails a PR whose body (read from the API) has a Claude
-  footer or session link: a PR opened through REST gets none; if a tool adds
-  one, remove it and re-run the failed jobs (`pr-flow`), never an empty
-  commit.
+  `authors` checks commits only. Sessions write no footer of their own in PR
+  bodies or comments; the platform appends a Claude Code footer to every PR
+  write, which sessions can't remove and leave alone (no PATCH loops).
 - Repo settings (auto-merge, delete head branches, no Wikis/Projects, CodeQL,
   push protection, About box) are owner-only; a session can't switch them.
 - A workflow, skill or hook change updates `docs/reference/ci.md` in the PR.

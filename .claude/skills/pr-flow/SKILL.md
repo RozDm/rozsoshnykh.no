@@ -25,12 +25,10 @@ One thing per call, minimal output:
 
 - Open it ready with squash auto-merge. To hold one: a draft without
   auto-merge.
-- A PR opened through REST (`gh api repos/RozDm/rozsoshnykh.no/pulls`) gets
-  no footer. If a tool appends a Claude footer or session link, `authors`
-  goes red: remove it (`update_pull_request`, or REST `PATCH`) and re-run
-  the failed jobs with `gh api -X POST
-  repos/RozDm/rozsoshnykh.no/actions/runs/<run_id>/rerun-failed-jobs`;
-  never push an empty commit to kick CI.
+- Write no Claude footer of your own in a PR body or comment. The platform
+  appends a Claude Code footer to every PR write; sessions can't remove it
+  and leave it (no PATCH loops, no empty commits). `authors` checks commits
+  only.
 - Don't arm `send_later`: green `check` auto-merges in minutes and the PR
   subscription wakes the session on anything red.
 - After the merge look at the deploy run once: its smoke step is the real

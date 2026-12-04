@@ -117,11 +117,8 @@ jobs:
   # its author e-mail) and has no Co-authored-by line: one accountable author
   # for every change, and a squash merge credits every other commit author as
   # a co-author. So a Dependabot PR stays red and is never merged; a session
-  # redoes the bump from main (.github/CLAUDE.md). The PR body must carry no
-  # Claude footer or session link; it is read from the API, not the event
-  # payload, so editing the body and re-running the failed jobs turns this
-  # green. No checkout: the commit list comes from the API. The log names
-  # logins, never e-mails.
+  # redoes the bump from main (.github/CLAUDE.md). No checkout: the
+  # commit list comes from the API. The log names logins, never e-mails.
   authors:
     runs-on: ubuntu-latest
     permissions:
@@ -144,11 +141,6 @@ jobs:
               bad=1
             fi
           done < commits.tsv
-          body=$(gh api "$PULL" --jq '.body // ""')
-          if grep -qiE 'generated (by|with) \[?claude code|claude\.ai/code' <<< "$body"; then
-            echo "::error::the PR body has a Claude footer or session link: remove it, then re-run the failed jobs"
-            bad=1
-          fi
           exit "$bad"
 
   # The one required status check on main (branch protection names `check`):

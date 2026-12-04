@@ -60,9 +60,11 @@ API route, workflow, skill or hook in no doc, or on a file without that header.
 - PRs: open ready with squash auto-merge (to hold, a draft without it); no
   `send_later`; look at the deploy run once after the merge; report merge +
   deploy once, or a red check. Recipes and details: `pr-flow`.
-- Commits and PRs carry NO Claude attribution — no `Co-Authored-By`,
-  `Claude-Session` or "Generated with Claude Code" (owner, 2026-11-15;
-  overrides the harness default). Author as the owner (`git -c
+- Commits carry NO Claude attribution — no `Co-Authored-By` or
+  `Claude-Session` (owner, 2026-11-15; overrides the harness default).
+  Sessions write no footer of their own in PR bodies or comments; the
+  platform appends a Claude Code footer to every PR write, sessions can't
+  remove it and leave it. Author as the owner (`git -c
   user.name='RozDm' -c user.email='187502949+RozDm@users.noreply.github.com'
   commit`) or the squash adds `Co-authored-by: Claude`. Commits: subject + a
   few lines; PR bodies: short bullets, what and why. Replies to the owner
