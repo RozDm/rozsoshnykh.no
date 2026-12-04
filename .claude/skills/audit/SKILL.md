@@ -12,7 +12,7 @@ Produce a focused, opinionated improvement list for `rozsoshnykh.no`. The output
 
 Audit everything that ships:
 - App: `app/`, `components/`, `lib/`, `data/`, `content/`, `public/`, `app/globals.css`.
-- Worker: `worker/` — it serves only `/api/*`; pages are asset-served with a build-time CSP (`scripts/finalize-export.mjs`). Layout: `index.ts` dispatch, `routes/*` HTTP only, `domain/*` rules and stores (`*-store.ts`), `http.ts`, `csp.ts`, `ip.ts`, `validate.ts`, `api-types.ts`; `node scripts/check-docs.mjs --map` prints the current module map. Unknown `/api/*` paths answer JSON 404 `not_found` and wrong methods 405 + `Allow` (PR #42) — by design, don't re-flag.
+- Worker: `worker/` — it serves only `/api/*`; pages are asset-served with a build-time CSP (`scripts/finalize-export.mjs`). Layout: `index.ts` dispatch, `routes/*` HTTP only, `domain/*` rules and stores (`*-store.ts`), `http.ts`, `csp.ts`, `ip.ts`, `validate.ts`, `api-types.ts`; `node scripts/check-docs.mjs --map` prints the current module map. Unknown `/api/*` paths answer JSON 404 `not_found` and wrong methods 405 + `Allow` — by design, don't re-flag.
 - Build/deploy: `package.json`, `next.config.mjs`, `wrangler.jsonc`, `.github/workflows/*`, `scripts/*`, `tsconfig*.json`.
 - Docs: `ARCHITECTURE.md`, `CLAUDE.md`, `app/CLAUDE.md`, `components/CLAUDE.md`, `worker/CLAUDE.md`, `.github/CLAUDE.md`, `content/CLAUDE.md`, `docs/reference/{worker,frontend,ci,app}.md`, `README.md`, `docs/decisions.md`, `docs/gotchas.md`, `docs/history.md`, `docs/cloudflare-security.md` (drift against code or the live zone is a finding; narrative belongs in history.md, rules in the CLAUDE.md files).
 - Tests: `tests/` (Vitest, the Worker's in `tests/worker/`) and `e2e/` (Playwright).
@@ -40,14 +40,14 @@ Check title, description, H1, body and internal links against these; check the s
 ## Launch gate
 
 Only while `robots.index` is false. A checklist section in the report; owner steps marked **(owner)**:
-- Flip `robots.index` on the owner's word only, in its three places: `app/layout.tsx`, the e2e test "pre-launch: every page tells search engines noindex", the home check in `scripts/smoke.sh` (**owner**).
+- Flip `robots.index` only on the owner's explicit instruction, in its three places: `app/layout.tsx`, the e2e test "pre-launch: every page tells search engines noindex", the home check in `scripts/smoke.sh` (**owner**).
 - Google Search Console and Bing Webmaster Tools, verified by a DNS TXT record (**owner**: sessions' Cloudflare token is read-only); submit the sitemap.
 - Rich Results Test for Person, BlogPosting and BreadcrumbList; hreflang pairs; the OG preview in LinkedIn Post Inspector.
 - After indexing: the name query returns the site first.
 
 ## Hard constraints (do NOT recommend violating)
 
-Read `docs/decisions.md` first and the root `CLAUDE.md` Hard rules: the owner's standing decisions (workers.dev off, Trends dots, forgeable counters, language switch, quiet uptime caption, no external monitor, no Required reviewers, web-storage dedupe, `robots.index`, `INDEXED_TAGS`, the noindex utility pages, the 2001 theme, `HISTORY_LIMIT`, `%USERNAME%`…) — never re-propose one. The technical constraints found nowhere else:
+Read `docs/decisions.md` first and the root `CLAUDE.md` Hard rules: the owner's standing decisions (workers.dev off, Trends dots, forgeable counters, language switch, quiet uptime caption, no external monitor, no Required reviewers, web-storage dedupe, `robots.index`, `INDEXED_TAGS`, the noindex utility pages, the 2001 theme, `HISTORY_LIMIT`, `%USERNAME%`…) — they are settled, never propose reversing one. The technical constraints found nowhere else:
 
 - **Free Cloudflare tier only.** R2 requires a payment card on file — never recommend it. KV writes are scarce — never add a KV write per request.
 - **DNSSEC stays on.** Never recommend disabling it without first removing DS at the registrar (would cause global SERVFAIL).

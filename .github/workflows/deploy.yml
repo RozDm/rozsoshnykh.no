@@ -114,7 +114,7 @@ jobs:
           ')
           printf '%s' "$payload" | npx wrangler secret bulk
 
-      # Reminder only: deploy never applies migrations (owner's call,
+      # Reminder only: deploy never applies migrations (by design,
       # 2026-11-16 — `wrangler rollback` can't undo one, and a destructive one
       # would land unattended). `migrations list` reads d1_migrations (its one
       # write, CREATE TABLE IF NOT EXISTS, is a no-op). A pending file or a

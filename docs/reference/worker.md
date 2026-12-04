@@ -116,8 +116,7 @@ The module inventory is the purpose header of each file
   open). It fails open. The header gates are spoofable; this is what stops a
   POST loop burning D1's write quota. It does not stop inflated counters:
   "one person, once" is the browser's doing (localStorage), so a script can
-  add ~29k visits or views a day per address. Accepted (owner's call,
-  2026-11-10; `.github/SECURITY.md`, `docs/decisions.md`): the numbers are cosmetic and hidden
+  add ~29k visits or views a day per address. Accepted (2026-11-10; `.github/SECURITY.md`, `docs/decisions.md`): the numbers are cosmetic and hidden
   below their thresholds, and a server-side cap per address would break the
   privacy notice's «ingen IP-adresser lagres i statistikken».
 - Runtime secrets (`OWNER_INBOX`, `TURNSTILE_SECRET`, `CF_ACCOUNT_ID`,
@@ -149,8 +148,8 @@ Two answers are the same on every path: a method the route doesn't serve is
 (`GET /api/contact`, `/api/no-such-endpoint`).
 
 - `/api/status` — GET, edge-cached 60 s. Public, so `buildStatusData`
-  strips monitor URLs (`PublicMonitorResult`) — keep it so: one monitor is an
-  admin login. Alert mails take the URL from the cron's own probes.
+  strips monitor URLs (`PublicMonitorResult`) — keep it so: monitor URLs are
+  internal addresses. Alert mails take the URL from the cron's own probes.
 - `/api/views/<slug>` — GET, POST. GET reads; POST counts when `isWriteAllowed`, a
   non-datacenter ASN AND the slug is a published post page via ASSETS
   (`/blogg/<slug>/`, or `/en/blog/<slug>/` for an English-only post), so junk
@@ -284,7 +283,7 @@ Two answers are the same on every path: a method the route doesn't serve is
   contact form's D1 checks, which fail open, the KV reads and writes) still
   `console.error` — Workers Logs is the only place they show, except a
   failed mail send, which also writes the `mailfail` AE point. Traces stay
-  off (`"traces": {}` enables nothing; owner's call, `docs/decisions.md`):
+  off (`"traces": {}` enables nothing; by design, `docs/decisions.md`):
   from 2026-12-01 logs and traces share Free's 0.5 GB/day (we write ~1 MB,
   peak 17.6 MB) and are kept 7 days (was 3). The privacy notices state that
   retention («opptil 7 dager», "up to 7 days"): a change updates both pages.

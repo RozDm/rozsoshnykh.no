@@ -32,12 +32,12 @@ detail: `docs/reference/app.md`; blog: `content/CLAUDE.md`; root configs:
   traps the fixed intro overlays and sticky header); both front pages opt out.
 - `/.well-known/security.txt`: bump `Expires` yearly (a test fails 30 days
   ahead).
-- `robots.index: false` in `app/layout.tsx` flips only on the owner's word
-  (not with the first post), together with the e2e test "pre-launch: every
+- `robots.index: false` in `app/layout.tsx` flips only on the owner's explicit
+  instruction (not with the first post), together with the e2e test "pre-launch: every
   page tells search engines noindex" and the home check in `scripts/smoke.sh`
   (all three, or CI or the deploy fails; steps: `/new-post`).
 - Tag pages are noindex and out of the sitemap unless in `INDEXED_TAGS`
-  (`data/tags.ts`): add one ONLY on the owner's command. `/kontakt`,
+  (`data/tags.ts`): add one ONLY on the owner's explicit instruction. `/kontakt`,
   `/personvern` and utility pages stay noindex for good; the sitemap never
   lists noindex URLs (pre-launch excepted).
 - Body font: `next/font/local` from `@fontsource-variable/intel-one-mono`

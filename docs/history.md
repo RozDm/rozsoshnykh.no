@@ -3,19 +3,16 @@
 One line per incident, newest first: date · incident · the rule it produced.
 Background for the rules in the `CLAUDE.md` files and `docs/gotchas.md`;
 nothing here is needed for day-to-day changes. Read it when a rule looks wrong
-or you are tempted to undo one. The full write-ups (numbers, run ids, dead
-ends) are in git history: `git log -p -- docs/history.md` (the versions before this
-table).
+or you are tempted to undo one.
 
 | Date | Incident | Rule it produced |
 |---|---|---|
-| 2026-11-16 | dependabot[bot] showed up in the repository's Contributors: #39 built on Dependabot's commit, so the squash added `Co-authored-by: dependabot[bot]` (the contributors API lists authors only, the box counts co-authors); the commit was corrected once, without it | `ci.yml` `authors`: every PR commit is the owner's, no `Co-authored-by`; Dependabot PRs are redone, never merged |
 | 2026-11-16 | Worker CPU p99.9 was 9.7 ms against Free's 10 ms; each D1 call costs ~2 ms, and the contact route made four | Count binding calls per route (the contact route is one conditional `INSERT … SELECT … RETURNING`); `status-watchdog.yml`'s `cpu` job fails on p99.9 > 8 ms over 24 h. Longer edge-cache TTLs and cron precompute were measured and dropped |
 | 2026-11-11 | Prefetch cost measured on a first view of `/`: 7 requests, 15.2 KB brotli | Nav, post cards and prev/next keep the default prefetch (hover-prefetch would save under 10 KB) |
 | 2026-10-29 | `next/font/google` downloaded Intel One Mono on every build: Google down meant no deploy | The body font is self-hosted (`lib/server/fonts.ts`, `next/font/local`), one family per unicode-range subset, `display: 'optional'`, `adjustFontFallback: false`. Never `swap` without a hand-built metric-matched fallback `@font-face` (it reflowed every cold first paint) |
 | 2026-10-26 | The stale banner greyed out while the cron was alive: late cron ticks plus the 60 s edge cache crossed 15 min | `STALE_AFTER_MS` is 20 min (`lib/shared/status.ts`); the watchdog's limit is 25 |
 | 2026-10-23 | The Trends SVG's fixed 800-unit `viewBox` shrank 11 px labels to ~4 px at 390 px | The `viewBox` is the rendered width |
-| 2026-10-22 | `workers.dev` served a second copy of the site whose `/api/*` 301'd cross-origin; a preview URL runs an old version against production D1, KV and mail | `workers_dev: false` and `preview_urls: false`, for good (owner's call) |
+| 2026-10-22 | `workers.dev` served a second copy of the site whose `/api/*` 301'd cross-origin; a preview URL runs an old version against production D1, KV and mail | `workers_dev: false` and `preview_urls: false`, for good (by design) |
 | 2026-10-22 | The deploy token was saved as `CW_API_TOKEN`; workflows read `CLOUDFLARE_API_TOKEN`, which still existed at repo level, so everything ran green on the old token | No repository-level secrets (`.github/CLAUDE.md`). Smoke never proves `AE_API_TOKEN` or `TURNSTILE_SECRET`: verify a new value with `analytics-report` and one real form message |
 | 2026-10-22 | Pages came from the Worker, spending its free quota | `run_worker_first: ["/api/*", …]`; each page's hash CSP is a `<meta>` baked in at build, placed after the charset (a ~1 KB policy ahead of it pushed `<meta charset>` past 1,024 bytes). A miss never reaches the Worker |
 | 2026-10-22 | Asset-served pages lost their ETag (every view re-downloaded) because Cloudflare strips it when Automatic HTTPS Rewrites, Email Obfuscation or insecure-JS replacement may rewrite HTML | `zone-rules.yml` turns all three off and its prod check wants a 304 on `If-None-Match` for `/` |

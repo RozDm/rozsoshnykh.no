@@ -1,6 +1,6 @@
 import { SkillGroup } from '@/lib/shared/types'
 
-// Strongest first within every group (the owner's call). The page lays the
+// Strongest first within every group (by design). The page lays the
 // groups out two to a row, so keep an even number of half-width groups
 // before each full-row one (`wide`, and the learning group last).
 export const skillGroups: SkillGroup[] = [

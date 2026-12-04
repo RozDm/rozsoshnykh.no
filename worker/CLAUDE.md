@@ -14,8 +14,8 @@ file purposes: `node scripts/check-docs.mjs --map`; incidents: `docs/history.md`
 - `isWriteAllowed` is bot hygiene, NOT security (spoofable): consequences get
   their own defence (contact: Turnstile + `allowWrite`). Inflated counters are
   accepted (owner, 2026-11-10): no per-address cap.
-- `/api/status` is public: `buildStatusData` strips monitor URLs (one is an
-  admin login). The Worker can't fetch its own URL: use ASSETS.
+- `/api/status` is public: `buildStatusData` strips monitor URLs (they are
+  internal addresses). The Worker can't fetch its own URL: use ASSETS.
 - A new `/api/*/<slug>` route goes into the exemptions of
   `.github/waf/scanner-block.expr`, or a slug like `jenkins-pipeline` 403s.
 - Edge-cache keys use validated params only (`cachedApiJson(canonicalUrl)`);
@@ -44,7 +44,7 @@ file purposes: `node scripts/check-docs.mjs --map`; incidents: `docs/history.md`
   `apiError(code)` → `{ error: { code, message } }`, its status fixed per code
   in `API_ERRORS`: a new code goes there and into its route's union (routes call a
   typed `refuse`, not `apiError`; ESLint enforces it); clients read
-  `code`, never `message`. No schema-validation dependency (owner's word).
+  `code`, never `message`. No schema-validation dependency (by design).
 - `worker/` checks under `tsconfig.worker.json`: `npm run cf-typegen` after a
   `wrangler.jsonc` change or wrangler bump, commit it. `csp`, `ip`,
   `validate`, `api-types`, the pure `domain/*` (not `*-store`) and the

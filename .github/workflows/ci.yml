@@ -114,12 +114,14 @@ jobs:
       - run: shellcheck --version && shellcheck --severity=warning scripts/*.sh .claude/hooks/*.sh
 
   # Every commit on the PR is the owner's (by GitHub account, as the API maps
-  # its author e-mail) and has no Co-authored-by line. A squash merge credits
-  # every other commit author as a co-author, and the repository's
-  # Contributors box counts co-authors: dependabot[bot] got in that way through
-  # #39 (docs/history.md). So a Dependabot PR stays red and is never merged;
-  # a session redoes the bump from main (.github/CLAUDE.md). No checkout: the
-  # PR's commit list comes from the API. The log names logins, never e-mails.
+  # its author e-mail) and has no Co-authored-by line: one accountable author
+  # for every change, and a squash merge credits every other commit author as
+  # a co-author. So a Dependabot PR stays red and is never merged; a session
+  # redoes the bump from main (.github/CLAUDE.md). The PR body must carry no
+  # Claude footer or session link; it is read from the API, not the event
+  # payload, so editing the body and re-running the failed jobs turns this
+  # green. No checkout: the commit list comes from the API. The log names
+  # logins, never e-mails.
   authors:
     runs-on: ubuntu-latest
     permissions:
@@ -128,9 +130,9 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
-          COMMITS: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/commits
+          PULL: repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}
         run: |
-          gh api --paginate "$COMMITS" --jq '.[] | [.sha[0:7], (.author.login // "-"), (.commit.message | test("(^|\n)[ \t]*co-authored-by:"; "i") | tostring)] | @tsv' > commits.tsv
+          gh api --paginate "$PULL/commits" --jq '.[] | [.sha[0:7], (.author.login // "-"), (.commit.message | test("(^|\n)[ \t]*co-authored-by:"; "i") | tostring)] | @tsv' > commits.tsv
           bad=0
           while IFS=$'\t' read -r sha login coauthor; do
             if [ "$login" != "$OWNER" ]; then
@@ -142,6 +144,11 @@ jobs:
               bad=1
             fi
           done < commits.tsv
+          body=$(gh api "$PULL" --jq '.body // ""')
+          if grep -qiE 'generated (by|with) \[?claude code|claude\.ai/code' <<< "$body"; then
+            echo "::error::the PR body has a Claude footer or session link: remove it, then re-run the failed jobs"
+            bad=1
+          fi
           exit "$bad"
 
   # The one required status check on main (branch protection names `check`):
