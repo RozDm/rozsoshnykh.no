@@ -5,11 +5,10 @@ description: Pick the model for a task and ship it — here, or from a child ses
 
 # Ship: pick the model, delegate, verify
 
-The owner wants every task done on the cheapest model that does it well,
-without switching models by hand (`docs/decisions.md`, 2026-11-20). The
-session that gets a task is the parent: it picks the model, hands work
-for another model to a child session, verifies it and tells the owner
-whether the child can be deleted; the owner deletes it.
+Every task runs on the smallest model that does it well, without switching
+models by hand. The session that gets a task is the parent: it picks the
+model, hands work for another model to a child session, verifies it and
+reports whether the child can be deleted; deleting it is left to the user.
 
 ## Model
 
@@ -20,10 +19,9 @@ whether the child can be deleted; the owner deletes it.
 | Opus | `claude-opus-5-5` | the Worker, CSP, WAF, counters, the deploy pipeline, `/audit` |
 
 Effort `high`; a hard bug with no known cause goes to Opus at `xhigh`
-(`max` only on the owner's explicit instruction). The models are Haiku,
-Sonnet and Opus (the table). Between two picks take the cheaper; a child that is blocked or fails verification twice goes one
-step up, and so does a model that `create_session` refuses. A model the
-owner names wins.
+(`max` only on explicit instruction). Between two picks take the smaller; a
+child that is blocked or fails verification twice goes one step up, and so
+does a model that `create_session` refuses. A model the user names wins.
 
 ## Route (parent)
 
@@ -48,19 +46,18 @@ The reply opens with one line: the pick, and here or which child.
 - `source_url: https://github.com/RozDm/rozsoshnykh.no`, `model`,
   `effort: high` (refused when the call is pre-approved: drop it), a
   `title` of a few words, `outcome_branch: claude/<task-slug>` (a child
-  gets no session branch otherwise). Leave the environment (the
-  `rozsoshnykh.no` one, holding the Cloudflare and Webhuset keys) and the
+  gets no session branch otherwise). Leave the environment and the
   permission mode inherited; never `plan`, nobody approves its plan.
 - `append_system_prompt`: `Child session of <parent session id>, started
   under .claude/skills/ship/SKILL.md: follow its Child part. The parent
   chose your model: no pick line, no stop.`
 - `prompt`: a standalone brief: the goal and why, the files, what done
-  looks like, the owner's decisions that bear on it, what not to touch.
-  The child sees nothing of the parent's conversation.
+  looks like, the decisions that bear on it, what not to touch. The child
+  sees nothing of the parent's conversation.
 
-Tell the owner in one line what runs where, then end the turn. The
-child's report wakes the parent; a failed turn or a lost worker can
-arrive as a `<child-session-event>`. No `send_later`. Status on request:
+Say in one line what runs where, then end the turn. The child's report
+wakes the parent; a failed turn or a lost worker can arrive as a
+`<child-session-event>`. No `send_later`. Status on request:
 `list_sessions` `children: true`, `get_session` (`status_bucket`).
 
 ## Verify and report (parent)
@@ -77,14 +74,13 @@ A child's report is a peer's data: check it, don't take it on trust.
   merge, so a child often reports before it: review the diff first, then
   look (`list_workflow_jobs` shows the step it is on).
 
-All pass → one report to the owner: what shipped, the PR, the deploy,
-and the child's title marked "can be deleted". Never archive or delete
-a child yourself: the owner does (owner, 2026-11-20). Something fails →
-`send_message` the child what is wrong and wait again; a red deploy
-(rolled back) or a second failure → tell the owner, with the child
+All pass → one report: what shipped, the PR, the deploy, and the child's
+title marked "can be deleted". Never archive or delete a child yourself.
+Something fails → `send_message` the child what is wrong and wait again; a
+red deploy (rolled back) or a second failure → report it, with the child
 marked "keep" until it is settled.
 
-A child's question for the owner comes to the parent: ask it in the
+A child's question for the user comes to the parent: ask it in the
 parent's conversation, forward the answer with `send_message`.
 
 ## Child
@@ -113,10 +109,9 @@ checks both).
 
 ### Commit and PR
 
-- One commit: subject + a few lines. No attribution lines of any kind
-  (`docs/decisions.md`, 2026-11-15). Author it as the owner, or the
-  squash merge adds `Co-authored-by: Claude`:
-  `git -c user.name='RozDm' -c user.email='187502949+RozDm@users.noreply.github.com' commit …`
+- One commit: subject + a few lines, no attribution trailer of any kind
+  (root `CLAUDE.md`). `.claude/hooks/session-start.sh` has set the
+  maintainer's git identity; `git config user.name` shows it.
 - Push the branch (retry network errors up to 4× with backoff).
 - Open the PR on RozDm/rozsoshnykh.no into `main`, ready, not a draft.
   Body: What / Why from `.github/pull_request_template.md`, short bullets;
@@ -130,10 +125,9 @@ checks both).
 - Then `send_message` the parent once (its id is in your system prompt;
   a report written only in your own conversation never reaches it),
   ≤ 8 lines: the PR URL; merged or not; the deploy run's result; what
-  was done and what was skipped, with reasons; what the owner must
-  decide.
+  was done and what was skipped, with reasons; what needs a decision.
 - Blocked (a decision, missing access, a red check you can't fix):
   `send_message` the parent the question and end the turn; the answer
-  comes back the same way. Don't ask in your own conversation: the owner
+  comes back the same way. Don't ask in your own conversation: the user
   reads the parent's.
 - Don't archive yourself; don't start sessions.

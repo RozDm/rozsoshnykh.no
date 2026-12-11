@@ -99,8 +99,8 @@ test('every page starts with a skip link to its main content', async ({ page, br
   }
 })
 
-// Pre-launch (app/CLAUDE.md, SEO): no page may be indexed until the owner says
-// "launch" — this test flips together with robots.index in app/layout.tsx
+// Pre-launch (app/CLAUDE.md, SEO): no page may be indexed until launch — this
+// test flips together with robots.index in app/layout.tsx
 // and the home check in scripts/smoke.sh (all three, or CI or the deploy fails).
 test('pre-launch: every page tells search engines noindex', async ({ page, request, isMobile }) => {
   test.skip(isMobile, 'markup, not layout')

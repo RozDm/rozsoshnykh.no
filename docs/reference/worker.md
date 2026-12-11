@@ -3,7 +3,6 @@
 On-demand detail for the Worker, `/api/*` and serving. The traps to know
 before editing `worker/` are in `worker/CLAUDE.md`; this file holds the surface,
 bindings, rules and test setup. Per-file purposes: run `node scripts/check-docs.mjs --map`.
-Incident background: `docs/history.md`.
 
 ## Serving (overview)
 
@@ -107,7 +106,8 @@ The module inventory is the purpose header of each file
   (`Account Analytics:Read`); missing either, or AE slower than 8 s → empty
   series. Quote AE SQL `INTERVAL` literals (`INTERVAL '6' HOUR`; bare 422s).
 - `METRICS_EPOCH` hides pre-relaunch AE points (AE is append-only). It must
-  sit on a 6-hour UTC boundary (unit-tested; why: `docs/history.md`). Bump
+  sit on a 6-hour UTC boundary (unit-tested: an epoch mid-bucket drops the whole straddling bucket on the
+  30d view). Bump
   it after every `reset-metrics` run, rounding UP.
 - `WRITE_LIMITER` (20/min per key, per location): `allowWrite(env, request,
   scope)` keys `<scope>:<clientKey(ip)>` for `/api/visit` (429),
@@ -116,7 +116,7 @@ The module inventory is the purpose header of each file
   open). It fails open. The header gates are spoofable; this is what stops a
   POST loop burning D1's write quota. It does not stop inflated counters:
   "one person, once" is the browser's doing (localStorage), so a script can
-  add ~29k visits or views a day per address. Accepted (2026-11-10; `.github/SECURITY.md`, `docs/decisions.md`): the numbers are cosmetic and hidden
+  add ~29k visits or views a day per address. Accepted (`.github/SECURITY.md`): the numbers are cosmetic and hidden
   below their thresholds, and a server-side cap per address would break the
   privacy notice's «ingen IP-adresser lagres i statistikken».
 - Runtime secrets (`OWNER_INBOX`, `TURNSTILE_SECRET`, `CF_ACCOUNT_ID`,
@@ -124,7 +124,7 @@ The module inventory is the purpose header of each file
   `worker/env.d.ts`, synced by `deploy.yml`. `OWNER_INBOX` is where contact and
   status mail goes (the repo is public, so no inbox in the code; the
   `send_email` binding has no `destination_address`). Unset → every send
-  fails: 502 / a `mailfail` point, so the watchdog goes red. (`CF_ACCOUNT_ID` → `vars` was declined: no gain.)
+  fails: 502 / a `mailfail` point, so the watchdog goes red. `CF_ACCOUNT_ID` stays a secret, not a `vars` entry.
 
 ## API surface
 
@@ -255,7 +255,8 @@ Two answers are the same on every path: a method the route doesn't serve is
   cache, which the `zone-rules.yml` rule turns into `no-store` on every
   4xx/5xx. HTML is `max-age=0, must-revalidate` with an ETag while the
   zone's HTML-rewriting features stay off. The zone's rate limiting rule
-  excludes the static prefixes by hand (`docs/cloudflare-security.md`).
+  excludes the static prefixes, the same ones as `public/_headers`' cache
+  rules: change both together.
   `smoke.sh` canary: world.svg carries the week's cache AND no
   `X-Frame-Options` (served without the Worker).
 - Status alerts are flap-damped (`CONSECUTIVE_FAILS_TO_ALERT = 2`): «nede»
@@ -283,7 +284,7 @@ Two answers are the same on every path: a method the route doesn't serve is
   contact form's D1 checks, which fail open, the KV reads and writes) still
   `console.error` — Workers Logs is the only place they show, except a
   failed mail send, which also writes the `mailfail` AE point. Traces stay
-  off (`"traces": {}` enables nothing; by design, `docs/decisions.md`):
+  off (`"traces": {}` enables nothing; by design):
   from 2026-12-01 logs and traces share Free's 0.5 GB/day (we write ~1 MB,
   peak 17.6 MB) and are kept 7 days (was 3). The privacy notices state that
   retention («opptil 7 dager», "up to 7 days"): a change updates both pages.
@@ -291,7 +292,7 @@ Two answers are the same on every path: a method the route doesn't serve is
 - CPU: Free allows 10 ms per request or cron run (then error 1102; an
   isolate tolerates an occasional overrun). Our JS is well under 1 ms; the
   cost is the binding calls — ~2 ms per D1 call, ~1 per KV, cache or fetch
-  (measured 2026-11-16, `docs/history.md`). Add a binding call to a route
+  (measured 2026-11-16). Add a binding call to a route
   only with a reason, never a D1 call per loop item. Watched by
   `status-watchdog.yml`'s `cpu` job (p99 over 24 h > 8 ms or any error fails); the
   heaviest events: the Workers Observability telemetry query with

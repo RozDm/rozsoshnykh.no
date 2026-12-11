@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# SessionStart hook: make sure node_modules matches package-lock.json so
-# lint/typecheck/test/build work the moment the session opens. Only runs in
-# the remote (Claude Code on the web) container, where the repo is cloned
-# fresh; locally the environment is presumably already set up.
+# SessionStart hook: set the maintainer's git identity and make sure
+# node_modules matches package-lock.json so lint/typecheck/test/build work the
+# moment the session opens. Only runs in the remote (Claude Code on the web)
+# container, where the repo is cloned fresh; locally the environment and the
+# git identity are the developer's own.
 #
 # Idempotent: `npm ci` only runs when node_modules is missing or the hash of
 # package-lock.json has changed since the last successful install (tracked in
@@ -16,6 +17,12 @@ if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
 fi
 
 cd "${CLAUDE_PROJECT_DIR:-$(pwd)}"
+
+# Every commit is the maintainer's (ci.yml's `authors` job): the repository's
+# own config beats the container's global identity for author AND committer,
+# so a commit, rebase or cherry-pick never records another name.
+git config user.name 'RozDm'
+git config user.email '187502949+RozDm@users.noreply.github.com'
 
 if [ ! -f package-lock.json ]; then
   echo "session-start: no package-lock.json, skipping install"

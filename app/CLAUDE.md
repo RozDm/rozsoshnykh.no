@@ -26,18 +26,18 @@ detail: `docs/reference/app.md`; blog: `content/CLAUDE.md`; root configs:
   no canonical/og:url (the 404 inherits it); canonicals keep the trailing slash.
 - Name, roles, titles and `THEME_BG` live in `lib/shared/site.ts`, the contact
   address in `lib/shared/contact.ts`: never hard-code them. Positioning: Bergen
-  in the title, all of Norway in the description; the JSON-LD address stays
-  Askøy, Vestland (owner, 2026-11-22).
+  in the title, all of Norway in the description; the JSON-LD address is
+  Askøy, Vestland.
 - `app/template.tsx` cross-fades route changes with OPACITY ONLY (a transform
   traps the fixed intro overlays and sticky header); both front pages opt out.
 - `/.well-known/security.txt`: bump `Expires` yearly (a test fails 30 days
   ahead).
-- `robots.index: false` in `app/layout.tsx` flips only on the owner's explicit
+- `robots.index: false` in `app/layout.tsx` flips only on explicit
   instruction (not with the first post), together with the e2e test "pre-launch: every
   page tells search engines noindex" and the home check in `scripts/smoke.sh`
   (all three, or CI or the deploy fails; steps: `/new-post`).
 - Tag pages are noindex and out of the sitemap unless in `INDEXED_TAGS`
-  (`data/tags.ts`): add one ONLY on the owner's explicit instruction. `/kontakt`,
+  (`data/tags.ts`): add one ONLY on explicit instruction. `/kontakt`,
   `/personvern` and utility pages stay noindex for good; the sitemap never
   lists noindex URLs (pre-launch excepted).
 - Body font: `next/font/local` from `@fontsource-variable/intel-one-mono`

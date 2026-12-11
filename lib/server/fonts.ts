@@ -13,8 +13,8 @@ import localFont from 'next/font/local'
 //
 // display 'optional' + preload on the latin file: the font gets a short block
 // window and is never swapped in late, so the layout can't shift; the preload
-// is what lets a FIRST visit make that window (docs/history.md, the font
-// reflow). adjustFontFallback is off: next/font would add an Arial-metric face
+// is what lets a FIRST visit make that window (`swap` reflowed every cold
+// first paint). adjustFontFallback is off: next/font would add an Arial-metric face
 // ahead of the monospace fallbacks in the stack.
 
 const intelOneMono = localFont({

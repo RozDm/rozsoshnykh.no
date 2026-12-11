@@ -36,7 +36,7 @@ export async function submitContact(env: Env, payload: ContactPayload, sender: s
   // The windows, the dedup and the insert are ONE statement: each D1 call
   // costs ~2 ms of CPU in the binding (a cache-missed /api/geo, one D1 read,
   // runs at p50 3 ms vs /api/status's KV read at 1 ms), and four of them took
-  // this route to 9–10 ms of Free's 10 (measured 2026-11-16, docs/history.md).
+  // this route to 9–10 ms of Free's 10 (measured 2026-11-16).
   // One statement is also atomic: parallel bursts no longer all read the
   // same count before any row lands.
   //

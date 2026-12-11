@@ -38,7 +38,7 @@ an HTTP call from `worker/domain/contact.ts`, not a binding. There is no R2.
 | `tests/`, `e2e/` | Vitest (mirrors `lib/`, `worker/`, `scripts/`; `tests/repo` for repo-wide checks; Worker handlers on real SQLite) and Playwright browser tests |
 | `.github/` | CI, deploy, monitoring and one-shot ops workflows, zone rules |
 | `.claude/` | Agent config: skills, hooks, permissions |
-| `docs/` | Decisions, incident history, gotchas, edge security |
+| `docs/` | Root-config gotchas, per-area reference (`docs/reference/`) |
 
 Who may import whom between these (the app never reaches into `worker/` but for the `api-types.ts` types; `worker/` takes only `lib/shared/`; browser code never takes `lib/server/`) is enforced by ESLint (`eslint.config.mjs`), not by this page.
 
@@ -71,12 +71,11 @@ Playwright) → squash auto-merge → `deploy.yml` (secret-free build job, then
 
 The root `CLAUDE.md` holds commands and hard rules and maps the rest: one
 `CLAUDE.md` per area (`app/`, `components/`, `worker/`, `.github/`, `content/`),
-and `docs/`: `gotchas.md` (root config), `decisions.md` (the owner's standing
-decisions), `history.md` (incidents behind the rules),
-`cloudflare-security.md` (the zone). Skills in `.claude/skills/` (`audit`,
-`browser-check`, `new-post`, `pr-flow`, `ship`) and hooks in `.claude/hooks/`
-(`session-start.sh` installs dependencies, `guard-bash.mjs` blocks shell reads
-of generated files, `stop-docs.mjs` runs the docs check before a session ends).
+`docs/gotchas.md` (root config) and `docs/reference/` (the detail per area).
+Skills in `.claude/skills/` (`audit`, `browser-check`, `new-post`, `pr-flow`,
+`ship`) and hooks in `.claude/hooks/` (`session-start.sh` sets the git identity
+and installs dependencies, `guard-bash.mjs` blocks shell reads of generated
+files, `stop-docs.mjs` runs the docs check before a session ends).
 `scripts/check-docs.mjs` keeps the docs from drifting: a doc naming a missing
 path, an undocumented route, workflow, skill or hook, or a source file without
 a purpose header fails `npm test`.

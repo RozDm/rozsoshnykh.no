@@ -195,7 +195,7 @@ echo "sample posts ($([ -f out/feed.xml ] && echo build || echo live)): ${NB_POS
 
 echo "== Pages =="
 # Home asserts noindex too: the soft launch must not accidentally start
-# getting indexed before launch. Launch (only on the owner's explicit instruction) flips this check,
+# getting indexed before launch. Launch (only on explicit instruction) flips this check,
 # robots.index in app/layout.tsx and the e2e test "pre-launch: every page
 # tells search engines noindex" together.
 check "home"        "$BASE/"                 200 "Dmytro Rozsoshnykh" "Driftsstatus" 'name="robots" content="noindex' '<html lang="nb"'
@@ -252,7 +252,7 @@ if [ "$code" = 413 ]; then echo "OK   contact 413 (oversized body)"; else echo "
 # green. A valid message with no token must be refused with the code
 # challenge_required. Its own User-Agent: $UA is a bot to the Worker (403
 # forbidden, before Turnstile) — so the body is checked, not the code alone. Retried on
-# 429/5xx only: with Turnstile off each try is a mail to the owner, and that
+# 429/5xx only: with Turnstile off each try is a mail to the inbox, and that
 # one mail is the alarm.
 TS_BODY=$(printf '{"name":"deploy-check","email":"deploy-check@%s","message":"%s"}' "$SITE_HOST" \
   "Smoke check: this request carries no Turnstile token. If it reached you, TURNSTILE_SECRET is not set.")

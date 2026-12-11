@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Read-only MCP servers on demand: the Webhuset registrar and the Cloudflare API.
-// Read-only MCP servers on demand: the registrar (Webhuset) and the Cloudflare
-// API. Attached to every session (.mcp.json), Webhuset's instructions and 50
-// tool names cost ~1.5k tokens of context each time, for a few look-ups a
+// Attached to every session (.mcp.json), Webhuset's instructions and 50 tool
+// names would cost ~1.5k tokens of context each time, for a few look-ups a
 // year; a script costs nothing until it runs. Both keys are read-only:
 // changes go through PRs and the workflows, never through these.
 //

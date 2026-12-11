@@ -2,7 +2,7 @@
 
 Read before touching a root config file (`package.json`, `next.config.mjs`,
 `eslint.config.mjs`, the tsconfigs, `wrangler.jsonc`). Site-wide map: root
-`CLAUDE.md`; why each rule exists: `docs/history.md`.
+`CLAUDE.md`.
 
 - `wrangler.jsonc`: `workers_dev: false` and `preview_urls: false` stay
   explicit (by design; left out, wrangler turns workers.dev back on). The
@@ -14,7 +14,7 @@ Read before touching a root config file (`package.json`, `next.config.mjs`,
   starts with `wrangler types --check`, which fails on a stale file.
 - `next.config.mjs` sets the experimental `turbopackChunking: { minChunkSize:
   15000 }` so shared client modules aren't copied per page chunk
-  (`docs/history.md`); `npm run check:dict` fails if the dictionary leaves
+  (it cut 12–32 KB gzip); `npm run check:dict` fails if the dictionary leaves
   its single chunk. After a Next upgrade, re-measure with prefetch on and
   drop the setting if the default stops duplicating. `agentRules: false`
   there keeps `next dev` from writing an AGENTS.md into the repo root.
@@ -32,7 +32,8 @@ Read before touching a root config file (`package.json`, `next.config.mjs`,
   the layout blocks are disjoint: add a pattern to the block of its area, not
   a second block for the same files. Patterns match the specifier as written:
   an alias, a relative path and a sibling import inside lib/ each need to match.
-  `lib/shared/` takes `worker/api-types.ts` as a type on purpose (`docs/decisions.md`).
+  `lib/shared/` takes `worker/api-types.ts` as a type on purpose (settled: duplicating
+  the types or moving the file gives two sources of truth or undoes the layering).
   `tests/repo/eslint-layout.test.ts` holds one case per rule. Not covered: dynamic
   `import()` and `require`; the client rule reads the file's own
   `'use client'` directive, so a server component importing `lib/server/`
@@ -45,5 +46,5 @@ Read before touching a root config file (`package.json`, `next.config.mjs`,
   typescript-eslint ship fixed pins.
 - `package.json` is NOT `"type": "module"` (breaks the Next/turbopack config
   load); standalone Node scripts are `.mjs`.
-- No R2 (needs a card) and no off-platform backup: D1 Time Travel (7 days on
-  Free) is the only restore path, an accepted risk.
+- Free plan only: no R2 (it needs a payment method on file). D1's restore
+  path is Time Travel (7 days on Free).

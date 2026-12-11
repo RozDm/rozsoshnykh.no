@@ -13,7 +13,7 @@ Please report privately — not in a public issue:
 - **E-mail:** <contact@rozsoshnykh.no> (also in
   [`/.well-known/security.txt`](https://rozsoshnykh.no/.well-known/security.txt)).
 
-Norwegian, English or Ukrainian are all fine. Useful to include: the URL or
+Norwegian or English are both fine. Useful to include: the URL or
 file, what an attacker gains, and steps or a proof of concept.
 
 This is a one-person project: I aim to answer within a week and to fix
@@ -33,7 +33,7 @@ Out of scope:
   accepted limit: the numbers are cosmetic, and counting people on the server
   would mean keeping visitors' addresses);
 - reports from automated scanners without a demonstrated impact;
-- missing headers or settings that `docs/cloudflare-security.md` documents
-  as deliberate;
+- missing headers or settings documented in this repository as
+  deliberate;
 - third-party services the site uses (Cloudflare, Turnstile, GitHub) — report
   those to their vendors.

@@ -107,7 +107,6 @@ export function checkDocs(root = ROOT) {
     'README.md',
     'ARCHITECTURE.md',
     'docs/gotchas.md',
-    'docs/decisions.md',
     ...files.filter((f) => /^docs\/reference\/[^/]+\.md$/.test(f)),
     ...skills,
   ]

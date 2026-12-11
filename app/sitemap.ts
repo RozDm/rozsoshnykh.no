@@ -34,7 +34,7 @@ function pairAlternates(nbPath: string | null, enPath: string | null) {
 function blogEntries(lang: Lang): MetadataRoute.Sitemap {
   const posts = getAllPosts(lang)
   const twinLang: Lang = lang === 'nb' ? 'en' : 'nb'
-  // Topic pages are noindex unless the owner listed them (data/tags.ts
+  // Topic pages are noindex unless listed (data/tags.ts
   // INDEXED_TAGS): not listed, and not offered as a twin either.
   const twinTags = new Set(getAllTags(twinLang).filter(isTagIndexed))
   return [

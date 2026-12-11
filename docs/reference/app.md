@@ -63,12 +63,12 @@ before editing `app/`, `lib/` or `data/` are in `app/CLAUDE.md`. Blog rules:
   also makes its card a link; BlogPosting + BreadcrumbList per post), RSS per
   language, hreflang (pages + sitemap), prev/next, tag pages. Tag pages are
   noindex and out of the sitemap unless in `INDEXED_TAGS` (`data/tags.ts`) —
-  add one ONLY on the owner's explicit instruction. `robots.index: false` in
-  `app/layout.tsx` until launch — flip it only on the owner's explicit instruction (not
+  add one ONLY on explicit instruction. `robots.index: false` in
+  `app/layout.tsx` until launch — flip it only on explicit instruction (not
   with the first post), together with the e2e test
   "pre-launch: every page tells search engines noindex" and the home check
   in `scripts/smoke.sh` (all three, or CI or the deploy fails; steps:
-  `/new-post`), then the owner submits the sitemap. `/kontakt`, `/personvern`
+  `/new-post`), then the sitemap goes to Search Console. `/kontakt`, `/personvern`
   and utility pages stay noindex for good; the sitemap never lists noindex
   URLs (pre-launch excepted).
 

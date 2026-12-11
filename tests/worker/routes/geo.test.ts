@@ -28,7 +28,7 @@ describe('/api/geo', () => {
   })
 
   // A dead D1 once answered an empty map with a 200, which smoke.sh and the
-  // watchdog took for health (docs/history.md).
+  // watchdog took for health.
   it('answers a failed D1 read with an uncached 503, never an empty map', async () => {
     stubCache()
     const failing = { prepare: () => ({ all: async () => Promise.reject(new Error('D1_ERROR')) }) }

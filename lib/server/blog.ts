@@ -88,8 +88,8 @@ export function getPostsByTag(tag: string, lang: Lang = 'nb'): PostMeta[] {
   return getAllPosts(lang).filter((p) => p.tags.some((t) => t.toLowerCase() === key))
 }
 
-// Topic pages stay out of the index and the sitemap unless the owner listed
-// them in INDEXED_TAGS (data/tags.ts) — components/blog/TagPage.tsx,
+// Topic pages stay out of the index and the sitemap unless listed
+// in INDEXED_TAGS (data/tags.ts) — components/blog/TagPage.tsx,
 // app/sitemap.ts. Tags are canonical across languages, so one list covers both.
 export function isTagIndexed(tag: string): boolean {
   const key = tag.toLowerCase()

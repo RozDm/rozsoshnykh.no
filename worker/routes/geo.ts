@@ -24,7 +24,7 @@ export async function handleGeo(url: URL, request: Request, env: Env, ctx: Execu
   const countries = await readCountries(env)
   // A failed read is a 503 (never cached), not an empty map: an empty 200
   // read as "no visitors yet" on the site and as health to smoke.sh and the
-  // watchdog, which probe D1 through this endpoint (docs/history.md).
+  // watchdog, which probe D1 through this endpoint.
   if (!countries) return refuse('unavailable')
   return putCachedApiJson(ctx, cache.key, JSON.stringify({ countries } satisfies GeoResponse), GEO_CACHE_TTL_S)
 }

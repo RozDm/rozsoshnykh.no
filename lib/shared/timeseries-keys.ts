@@ -3,8 +3,8 @@
 
 // MUST sit on a 6-hour UTC boundary (00/06/12/18; tests/worker/domain/timeseries.test.ts):
 // the filter compares bucket-START keys, so a mid-bucket epoch drops a
-// straddling 6h bucket's real visits and the chart undercounts the map (why:
-// docs/history.md). Bump it after every `reset-metrics` run, rounding UP to
+// straddling 6h bucket's real visits and the chart undercounts the map.
+// Bump it after every `reset-metrics` run, rounding UP to
 // the next boundary so no pre-reset noise slips in. Now: the reset of
 // 2026-10-22 21:30 UTC, rounded up.
 export const METRICS_EPOCH = '2026-10-23 00:00:00'

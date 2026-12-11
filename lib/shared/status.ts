@@ -18,7 +18,7 @@ export function failingSince(history: HistoryEntry[], name: string): { at: strin
 // so instead of repeating a frozen "Alle systemer operative" — nothing else
 // watches the watcher. An unparseable timestamp counts as stale.
 // 20 min, not 15: the cron fires minutes late at times, and 15 cried
-// «utdatert» while it was alive (measurement: docs/history.md).
+// «utdatert» while it was alive (measured).
 export const STALE_AFTER_MS = 20 * 60_000
 
 export function isStale(updatedAt: string, now: number): boolean {

@@ -22,7 +22,7 @@ const TURNSTILE_HOST = 'https://challenges.cloudflare.com'
 
 // Trailing script origin shared by every policy. Cloudflare Web Analytics
 // (static.cloudflareinsights.com) is deliberately absent: it was removed
-// 2026-10-17 (docs/history.md), so a beacon the edge injects is refused.
+// 2026-10-17, so a beacon the edge injects is refused.
 const SCRIPT_TAIL = TURNSTILE_HOST
 
 // Directives shared by the page policy (metaCsp) and ENFORCED_CSP; only

@@ -8,7 +8,7 @@
 // rules-language/{operators,functions}), and fails when it blocks any URL the
 // build serves, lets through a scanner path it exists to block, or breaks a
 // Free limit. Every URL is tried under each URL-normalization model and each
-// reading of `.extension` the docs leave open (docs/cloudflare-security.md).
+// reading of `.extension` Cloudflare's docs leave open.
 // Runs after `npm run build` (CI and deploy); `--self-test` checks only the
 // evaluator, which also runs first on every check.
 import fs from 'node:fs'

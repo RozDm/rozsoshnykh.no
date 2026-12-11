@@ -1,7 +1,7 @@
 # Worker (worker/)
 
 Traps only. Surface, bindings, cache/CSP, tests: `docs/reference/worker.md`;
-file purposes: `node scripts/check-docs.mjs --map`; incidents: `docs/history.md`.
+file purposes: `node scripts/check-docs.mjs --map`.
 
 - Only `/api/*` and the MTA-STS policy run the Worker (`run_worker_first`:
   keep the key, or `/api/status` gets the 404 page). The 100k requests/day is
@@ -13,7 +13,7 @@ file purposes: `node scripts/check-docs.mjs --map`; incidents: `docs/history.md`
   cron's alone; per-request data goes to D1 or Analytics Engine.
 - `isWriteAllowed` is bot hygiene, NOT security (spoofable): consequences get
   their own defence (contact: Turnstile + `allowWrite`). Inflated counters are
-  accepted (owner, 2026-11-10): no per-address cap.
+  accepted: no per-address cap (no IP addresses in the statistics).
 - `/api/status` is public: `buildStatusData` strips monitor URLs (they are
   internal addresses). The Worker can't fetch its own URL: use ASSETS.
 - A new `/api/*/<slug>` route goes into the exemptions of

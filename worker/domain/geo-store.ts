@@ -32,7 +32,7 @@ export function recordGeo(
       .bind(country)
       .run()
       // Logged, not thrown: the 2026-07 D1 outage failed these upserts
-      // silently for days while AE kept counting (docs/history.md).
+      // silently for days while AE kept counting.
       .catch((err) => console.error('geo: D1 upsert failed', err)),
   )
   // Time-series point so we can graph visits over time. D1 keeps the running

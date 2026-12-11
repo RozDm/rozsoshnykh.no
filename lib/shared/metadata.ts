@@ -41,7 +41,7 @@ export interface PageMetadataInput {
   ogTitle?: string
   ogDescription?: string
   // noindex: utility pages for good (/kontakt, /personvern), topic pages
-  // until the owner lists them (data/tags.ts INDEXED_TAGS).
+  // until listed (data/tags.ts INDEXED_TAGS).
   noindex?: boolean
   // The route has its own opengraph-image file.
   ownImage?: boolean

@@ -66,7 +66,7 @@ jobs:
           '
 
       # The snapshot above lives in KV; nothing else here touches D1, and a
-      # dead D1 once went unnoticed for days (docs/history.md). /api/geo is a
+      # dead D1 once went unnoticed for days. /api/geo is a
       # D1 read that answers 503 when the read fails; curl retries a 503.
       - name: Visitor data (D1) answers
         run: |

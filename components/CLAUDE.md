@@ -6,11 +6,11 @@ Traps only. Conventions, widgets, counters, contact form, e2e:
 
 - The 2001 theme is load-bearing: intro `HEI %USERNAME%` (a literal joke),
   HAL idle/eye, the 404 and `error.tsx` copy, loader lines. Don't "fix" them.
-  The status caption stays quiet, «Siste 149 sjekker» (owner, 2026-11-11).
+  The status caption stays quiet, «Siste 149 sjekker».
   The intro plays for every first-time visitor, search referrals included:
-  never propose skipping it for a group (owner, 2026-11-22).
+  never propose skipping it for a group.
 - The hero has no `animate-fade-in` (opacity-0 delays LCP). Skill chips
-  highlight on hover though not links: keep (owner).
+  highlight on hover though not links: keep.
 - Accent TEXT is red-600 light / red-400 dark (red-500 fails AA as text).
   Secondary links set `prefetch={false}`.
 - A theme pick equal to the OS's isn't stored (flipping back = back to the
@@ -27,7 +27,8 @@ Traps only. Conventions, widgets, counters, contact form, e2e:
 - Client counters count people: first trusted human input, never under
   `navigator.webdriver`, the dedupe flag set BEFORE the fetch (StrictMode,
   remounts, second tab). `e2e/counters.e2e.ts` holds both counters to it; the
-  `visit-day` / `viewed:<slug>` storage dedupe stays (owner). Absolute numbers
+  `visit-day` / `viewed:<slug>` storage dedupe stays (the privacy notice
+  discloses it). Absolute numbers
   hide below `MIN_PUBLIC_VISITS` / `MIN_SHOWN`.
 - Trends' SVG `viewBox` is its rendered width, never fixed. Map: never set a
   React-managed node's innerHTML by ref; keep BOTH the baked grey fill/stroke

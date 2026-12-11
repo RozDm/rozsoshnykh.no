@@ -9,7 +9,7 @@ import { object, text } from '../validate'
 // Time windows over the contact table, applied as ISO cutoffs bound into SQL
 // (isoCutoff) against the ISO `at` column — never SQLite's datetime('now', …),
 // whose "YYYY-MM-DD HH:MM:SS" mis-compares with ISO as TEXT and turned every
-// window into "today" (docs/history.md, 2026-10-04). ISO against ISO keeps
+// window into "today" (fixed 2026-10-04). ISO against ISO keeps
 // the windows exact and the (ip, at) / (email, at) indexes usable.
 export const CONTACT_WINDOWS_MS = {
   perIp: 10 * 60_000,

@@ -3,7 +3,7 @@
 On-demand detail for the UI, the 2001 theme, navigation, live widgets,
 counters, the contact form and the browser tests. The traps to know before
 editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
-`node scripts/check-docs.mjs --map`. Incident background: `docs/history.md`.
+`node scripts/check-docs.mjs --map`.
 
 ## UI conventions
 
@@ -14,10 +14,10 @@ editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
   hover:border-red-500/30 dark:hover:border-red-500/20 transition-all
   duration-500`) — every card, status/map/Trends included — with staggered
   `animate-fade-in` delays (150/300/450/600/750 ms). The hero (`#about`, the
-  first screen) has none: an opacity-0 start delays LCP (`docs/history.md`).
+  first screen) has none: an opacity-0 start delays LCP (3.7 s instead of ~1.1 s,
+  throttled mobile).
   Skill chips highlight under the pointer like the blog's tag chips, though
-  they are labels, not links: the owner likes it (2026-11-10) — keep it
-  (`docs/decisions.md`).
+  they are labels, not links: keep it (settled).
 - Inner pages (blog index, tag, post, contact, privacy): `layout/PageShell.tsx`
   (Header, `main#main` — the skip-link's target — and Footer; `alternate` is
   Header's, `footer` is Footer's own props passed whole, e.g. `{ invite: false }`
@@ -69,8 +69,8 @@ editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
 
 - `layout/HashLink.tsx`: on a front page it intercepts links into that same
   page (`/#x`, `/en/#x`) with native `scrollIntoView({behavior:'smooth'})` +
-  `history.pushState` (`<Link>` concatenated hashes, `location.hash` jumped:
-  `docs/history.md`). The header offset is CSS `scroll-padding-top` — no rAF
+  `history.pushState` (`<Link>` concatenated hashes into `/#main#about`,
+  `location.hash` jumped past the smooth scroll). The header offset is CSS `scroll-padding-top` — no rAF
   scroll, it fights `scroll-behavior: smooth`. The logo scrolls to the top
   on its own front page. Elsewhere, plain `<Link>`. Keep `<html
   data-scroll-behavior="smooth">`: it lets Next turn smooth scrolling off
@@ -101,8 +101,8 @@ editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
   each `Lazy*.tsx` placeholder keeps the final height). `StatusDashboard`
   polls only while `#status` is on screen; its live region is the state
   text alone. An uptime bar is colour and mouse-only titles, so it is
-  `aria-hidden`. Its caption is quiet — «Siste 149 sjekker» — on the owner's
-  call (2026-11-11, `docs/decisions.md`): a visible count of old single failures («4 feilet»)
+  `aria-hidden`. Its caption is quiet — «Siste 149 sjekker» — by design
+  (settled): a visible count of old single failures («4 feilet»)
   read as an alarm on a service that was up, and the «1:4:9» aside went
   with it (`HISTORY_LIMIT` stays 149). The count stays for screen readers
   (`sr-only`: it is the hidden bar's text), and while a service is down the
@@ -117,7 +117,7 @@ editing `components/` are in `components/CLAUDE.md`. Per-file purposes: run
   loads: first trusted human input, never under `navigator.webdriver`, the
   dedupe flag set BEFORE the fetch. Map and Trends hide absolute numbers
   below `MIN_PUBLIC_VISITS`. Their web-storage dedupe (`visit-day`,
-  `viewed:<slug>`) stays as is (`docs/decisions.md`).
+  `viewed:<slug>`) stays as is (disclosed in the privacy notice; settled).
 - `effects/VisitBeacon.tsx` (mounted by `app/layout.tsx`): one
   `POST /api/visit` per browser per local day (localStorage `visit-day`),
   sent on the first trusted human input (`lib/client/visit.ts`: pointer move/press,

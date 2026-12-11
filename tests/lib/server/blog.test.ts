@@ -120,13 +120,13 @@ describe('filterPublished', () => {
 })
 
 describe('isTagIndexed', () => {
-  it('indexes only the tags the owner listed in INDEXED_TAGS', () => {
+  it('indexes only the tags listed in INDEXED_TAGS', () => {
     for (const tag of [...getAllTags('nb'), ...getAllTags('en')]) {
       expect(isTagIndexed(tag)).toBe(INDEXED_TAGS.some((t) => t.toLowerCase() === tag.toLowerCase()))
     }
   })
 
-  it('starts with no tag page indexed (owner command only)', () => {
+  it('starts with no tag page indexed (explicit instruction only)', () => {
     expect(INDEXED_TAGS).toEqual([])
     expect(isTagIndexed('Velkommen')).toBe(false)
   })

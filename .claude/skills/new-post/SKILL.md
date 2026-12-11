@@ -7,7 +7,7 @@ effort: high
 
 # New blog post
 
-The blog is bilingual: a Norwegian post in `content/blog/nb/<slug>.md` and its English twin in `content/blog/en/<en-slug>.md`, which names the Norwegian slug in `translationOf`. The owner may write the draft in any language — you produce both versions, and they read both before publishing. A post that only makes sense in one language (e.g. a Norway-specific topic) may skip the twin; ask if unsure.
+The blog is bilingual: a Norwegian post in `content/blog/nb/<slug>.md` and its English twin in `content/blog/en/<en-slug>.md`, which names the Norwegian slug in `translationOf`. The author may write the draft in any language — you produce both versions, and they read both before publishing. A post that only makes sense in one language (e.g. a Norway-specific topic) may skip the twin; ask if unsure.
 
 The rules below are enforced, so a slip fails `npm run dev`, `npm test` and the build instead of going live: the frontmatter by `lib/server/post-frontmatter.ts` (on every read), the text by `tests/lib/server/blog-content.test.ts`, the twins by `tests/lib/server/blog-pairs.test.ts`, images by `lib/server/post-images.ts` at build.
 
@@ -58,24 +58,24 @@ draft: true
    Links to other posts: `/blogg/<slug>/` from the Norwegian text, `/en/blog/<en-slug>/` from the English one, and only to published posts (a draft is a 404 in production).
    Images (only if the post needs them): put the file in `public/images/<slug>/` (WebP, PNG, JPEG, GIF or SVG; keep it small) and reference it from both versions as `![<alt in that language>](/images/<slug>/<file>)`. Never link an external image — the CSP blocks it and the build fails on purpose; alt text is required (the build fails without it). A diagram: an SVG with live `<text>` in `content/diagrams/<slug>/` (one per language when it has words), drawn for the light theme on a white card, then `npm run diagrams` builds the copy in `public/images/<slug>/` (CLAUDE.md, blog conventions).
 7. Run `npx vitest run tests/lib/server/blog-content.test.ts tests/lib/server/blog-pairs.test.ts` and fix what they name.
-8. Both start as `draft: true`: invisible in production everywhere, while `npm run dev` shows them with an «Utkast» badge. A build drops drafts, so to show the owner a draft from a cloud session, screenshot `http://localhost:3000/blogg/<slug>/` from `npm run dev` (the Playwright launch in the `browser-check` skill) and send it. Tell the user in one line: "Read both; say when to publish."
+8. Both start as `draft: true`: invisible in production everywhere, while `npm run dev` shows them with an «Utkast» badge. A build drops drafts, so to show the author a draft from a cloud session, screenshot `http://localhost:3000/blogg/<slug>/` from `npm run dev` (the Playwright launch in the `browser-check` skill) and send it. Tell the user in one line: "Read both; say when to publish."
 
 ## Publishing a draft
 
-When the owner says the post is ready:
+When the author says the post is ready:
 
 1. In BOTH files: set `date` to today (UTC) if the draft was written on an earlier day — a post is dated the day it goes live — and remove `draft: true`. Later edits go to both files too, with `updated: "<YYYY-MM-DD>"` bumped in both.
 2. `npm run check`, then `npm run build` (image, CSP and WAF checks need it), then a PR with squash auto-merge. After the merge, look at the deploy run once.
 
 ## Launch (search engines)
 
-Only on the owner's explicit instruction — never with a post on your own (the site is pre-launch). Flip all three in one PR, or CI or the deploy fails:
+Only on explicit instruction — never with a post on your own (the site is pre-launch). Flip all three in one PR, or CI or the deploy fails:
 
 - `robots.index: false` → `true` in `app/layout.tsx`;
 - the e2e test "pre-launch: every page tells search engines noindex" (`e2e/layout.e2e.ts`) → the sitemap's pages carry no `noindex`, while `/kontakt/`, `/personvern/` and the tag pages outside `INDEXED_TAGS` keep it;
 - the home check in `scripts/smoke.sh`, which asserts `content="noindex` → assert it is gone.
 
-Then the owner submits `https://rozsoshnykh.no/sitemap.xml` in Google Search Console.
+Then `https://rozsoshnykh.no/sitemap.xml` is submitted in Google Search Console (by hand).
 
 ## Constraints
 

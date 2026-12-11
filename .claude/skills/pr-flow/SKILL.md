@@ -5,9 +5,9 @@ description: The GitHub MCP call recipes and the routine around a PR — checkin
 
 # PR and deploy flow
 
-Moved out of the root `CLAUDE.md` so it loads only when a PR or deploy is
-in play. The hard rules (no attribution, owner authorship, never merge past
-a red `check`, never deploy from a sandbox) stay in the root.
+Loads only when a PR or deploy is in play. The hard rules (one author, no
+attribution trailers, never merge past a red `check`, never deploy from a
+sandbox) stay in the root `CLAUDE.md`.
 
 ## GitHub MCP recipes
 
@@ -25,10 +25,9 @@ One thing per call, minimal output:
 
 - Open it ready with squash auto-merge. To hold one: a draft without
   auto-merge.
-- Write no Claude footer of your own in a PR body or comment. The platform
-  appends a Claude Code footer to every PR write; sessions can't remove it
-  and leave it (no PATCH loops, no empty commits). `authors` checks commits
-  only.
+- Write no footer of your own in a PR body or comment; one the platform
+  appends is left as it is (no PATCH loops, no empty commits). `authors`
+  checks commits only.
 - Don't arm `send_later`: green `check` auto-merges in minutes and the PR
   subscription wakes the session on anything red.
 - After the merge look at the deploy run once: its smoke step is the real
@@ -48,7 +47,7 @@ model and effort with `get_session` (`session_context.model`,
   session (`ship`).
 - Only the effort differs → say so in the opening line and go on. An
   effort change keeps the prompt cache and can be made mid-session;
-  stopping on it cost a full round trip (2026-11-16).
+  stopping on it costs a full round trip.
 - `new-post` (Sonnet, `high`) and `audit` (`high`) pin theirs for the
   turn in their frontmatter.
 
@@ -57,4 +56,4 @@ model and effort with `get_session` (`session_context.model`,
 One `claude/*` branch per session, reset onto `origin/main` before new work
 (else the next PR conflicts with its own). Reset locally, push only with a
 new commit: a bare reset pushed after the merge re-creates the branch GitHub
-deleted (claude/adoring-feynman-x7ppeb, 2026-11-16).
+deleted.

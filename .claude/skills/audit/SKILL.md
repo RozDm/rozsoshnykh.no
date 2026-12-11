@@ -14,7 +14,7 @@ Audit everything that ships:
 - App: `app/`, `components/`, `lib/`, `data/`, `content/`, `public/`, `app/globals.css`.
 - Worker: `worker/` — it serves only `/api/*`; pages are asset-served with a build-time CSP (`scripts/finalize-export.mjs`). Layout: `index.ts` dispatch, `routes/*` HTTP only, `domain/*` rules and stores (`*-store.ts`), `http.ts`, `csp.ts`, `ip.ts`, `validate.ts`, `api-types.ts`; `node scripts/check-docs.mjs --map` prints the current module map. Unknown `/api/*` paths answer JSON 404 `not_found` and wrong methods 405 + `Allow` — by design, don't re-flag.
 - Build/deploy: `package.json`, `next.config.mjs`, `wrangler.jsonc`, `.github/workflows/*`, `scripts/*`, `tsconfig*.json`.
-- Docs: `ARCHITECTURE.md`, `CLAUDE.md`, `app/CLAUDE.md`, `components/CLAUDE.md`, `worker/CLAUDE.md`, `.github/CLAUDE.md`, `content/CLAUDE.md`, `docs/reference/{worker,frontend,ci,app}.md`, `README.md`, `docs/decisions.md`, `docs/gotchas.md`, `docs/history.md`, `docs/cloudflare-security.md` (drift against code or the live zone is a finding; narrative belongs in history.md, rules in the CLAUDE.md files).
+- Docs: `ARCHITECTURE.md`, `CLAUDE.md`, `app/CLAUDE.md`, `components/CLAUDE.md`, `worker/CLAUDE.md`, `.github/CLAUDE.md`, `content/CLAUDE.md`, `docs/reference/{worker,frontend,ci,app}.md`, `README.md`, `docs/gotchas.md` (drift against code or the live zone is a finding; rules belong in the CLAUDE.md files).
 - Tests: `tests/` (Vitest, the Worker's in `tests/worker/`) and `e2e/` (Playwright).
 
 Look for:
@@ -22,35 +22,35 @@ Look for:
 - **Performance**: initial JS, image weight, RSC/Server Component opportunities, dynamic-import candidates, font/CSS payload. Only from a measurement (see Evidence).
 - **Correctness**: dead code, stale comments, drift between docs and code, broken types, untested paths.
 - **Modernization**: Next 16, React 19, TypeScript 6 features actually used; obsolete patterns; dependencies a major behind.
-- **Dependency advisories**: `npm audit --omit=dev` (what ships) and `npm audit` (dev tools), reported apart. Per advisory: direct or transitive, whether its path runs here (CI, deploy and sessions run Linux; no check runs on Windows, owner 2026-12-11; jobs that read secrets install with `--ignore-scripts`), and the open Dependabot PR that covers it, if any. The fix is a session's bump from `main`, never a merge of Dependabot's PR (`.github/CLAUDE.md`), or an `overrides` entry when a parent pins the vulnerable version (`docs/gotchas.md`).
+- **Dependency advisories**: `npm audit --omit=dev` (what ships) and `npm audit` (dev tools), reported apart. Per advisory: direct or transitive, whether its path runs here (CI, deploy and sessions run Linux; no check runs on Windows; jobs that read secrets install with `--ignore-scripts`), and the open Dependabot PR that covers it, if any. The fix is a session's bump from `main`, never a merge of Dependabot's PR (`.github/CLAUDE.md`), or an `overrides` entry when a parent pins the vulnerable version (`docs/gotchas.md`).
 - **SEO**: the technical checks (canonicals, sitemap/robots, JSON-LD, OG images, hreflang) plus the goal fit below.
-- **Accessibility** (universell utforming is a signal Norwegian employers notice): axe-core through the `browser-check` skill; the keyboard path (intro skippable by key, visible focus); contrast in both themes; `lang` on `/en/` pages; alt text.
-- **Content and conversion**: thin prose on the home page (one hero paragraph, the rest widgets); no clear CTA or availability line; post cadence and topic clusters; internal links from posts to home and contact. Facts about the owner's experience come only from the owner — never write or invent them. An experience section and a case-study post about the site are the owner's to bring later (2026-11-22): don't raise them.
+- **Accessibility** (universell utforming, the Norwegian accessibility rules): axe-core through the `browser-check` skill; the keyboard path (intro skippable by key, visible focus); contrast in both themes; `lang` on `/en/` pages; alt text.
+- **Content and conversion**: thin prose on the home page (one hero paragraph, the rest widgets); no clear CTA or availability line; post cadence and topic clusters; internal links from posts to home and contact. Facts about the author's experience come only from the author — never write or invent them.
 - **Operational**: free-tier limits (KV 1k writes/day, D1 100k writes/day), monitoring blind spots, missing alerts.
-- **Public-repo hygiene** (the repository is public, history included): personal details beyond what the site's own pages show, legal self-assessments, wording a reader could take as hiding something, secrets in the tree (`docs/decisions.md`, 2026-11-22).
+- **Public-repo hygiene** (the repository is public, history included): personal details beyond what the site's own pages show, notes about the author's plans or private decisions, legal self-assessments, internal security detail (exact limits, known gaps), wording a reader could take as hiding something, secrets in the tree.
 
 ## SEO with a goal
 
-The site's job is to be found and to convince an employer or client in Norway. The owner's head terms, "IT-spesialist Norge", "DevOps Norge", "systemadministrator Norge", return job boards, salary sites, courses and meetups (finn.no, NAV, Indeed, Jooble, Payscale): a personal site won't rank there and the intent doesn't match. Realistic targets:
+The site's job is to be found by people looking for the author or for IT operations and DevOps expertise in Norway. Broad national terms are dominated by directories and aggregators, where a personal site won't rank and the intent doesn't match. Realistic targets:
 - the name query, "Dmytro Rozsoshnykh";
-- Bergen-area local terms: "DevOps Bergen", "systemadministrator Bergen", "IT-drift Askøy";
+- local terms that match the positioning in `lib/shared/site.ts` (Bergen first);
 - long-tail Norwegian technical posts.
 
-Check title, description, H1, body and internal links against these; check the search intent of each target (WebSearch is a US API, so its results are indicative, not google.no); title ≤ 60 characters. The site targets employers and clients alike, positioned on Bergen with reach across all of Norway (owner, 2026-11-22, `docs/decisions.md`): the local terms come first, and national reach comes from long-tail posts and the description.
+Check title, description, H1, body and internal links against these; check the search intent of each target (WebSearch is a US API, so its results are indicative, not google.no); title ≤ 60 characters. The local terms come first; national reach comes from long-tail posts and the description.
 
 ## Launch gate
 
-Only while `robots.index` is false. A checklist section in the report; owner steps marked **(owner)**:
-- Flip `robots.index` only on the owner's explicit instruction, in its three places: `app/layout.tsx`, the e2e test "pre-launch: every page tells search engines noindex", the home check in `scripts/smoke.sh` (**owner**).
-- Google Search Console and Bing Webmaster Tools, verified by a DNS TXT record (**owner**: sessions' Cloudflare token is read-only); submit the sitemap.
+Only while `robots.index` is false. A checklist section in the report; steps only a person can do are marked **(manual)**:
+- Flip `robots.index` only on explicit instruction, in its three places: `app/layout.tsx`, the e2e test "pre-launch: every page tells search engines noindex", the home check in `scripts/smoke.sh` (**manual**).
+- Google Search Console and Bing Webmaster Tools, verified by a DNS TXT record (**manual**: the sessions' Cloudflare token is read-only); submit the sitemap.
 - Rich Results Test for Person, BlogPosting and BreadcrumbList; hreflang pairs; the OG preview in LinkedIn Post Inspector.
 - After indexing: the name query returns the site first.
 
 ## Hard constraints (do NOT recommend violating)
 
-Read `docs/decisions.md` first and the root `CLAUDE.md` Hard rules: the owner's standing decisions (workers.dev off, Trends dots, forgeable counters, language switch, quiet uptime caption, no external monitor, no Required reviewers, web-storage dedupe, `robots.index`, `INDEXED_TAGS`, the noindex utility pages, the 2001 theme, `HISTORY_LIMIT`, `%USERNAME%`…) — they are settled, never propose reversing one. The technical constraints found nowhere else:
+Read the root `CLAUDE.md` Hard rules and the area guides first: the settled choices (workers.dev off, Trends dots, forgeable counters, language switch, quiet uptime caption, no external monitor, no manual deploy approval, web-storage dedupe, `robots.index`, `INDEXED_TAGS`, the noindex utility pages, the 2001 theme, `HISTORY_LIMIT`, `%USERNAME%`…) are never proposed for reversal. The technical constraints found nowhere else:
 
-- **Free Cloudflare tier only.** R2 requires a payment card on file — never recommend it. KV writes are scarce — never add a KV write per request.
+- **Free Cloudflare tier only.** R2 needs a payment method on file — never recommend it. KV writes are scarce — never add a KV write per request.
 - **DNSSEC stays on.** Never recommend disabling it without first removing DS at the registrar (would cause global SERVFAIL).
 - **Sandbox egress varies.** Newer remote sessions can `curl` production through the agent proxy; older web sandboxes have no egress. Never make a recommendation *depend* on reaching production — the deploy gate is `scripts/smoke.sh` in CI.
 - **`package.json` is not `type: module`.** Don't propose making it one — it breaks Next 16 / turbopack config load.
@@ -60,9 +60,9 @@ Read `docs/decisions.md` first and the root `CLAUDE.md` Hard rules: the owner's 
 
 ## Evidence
 
-Every finding cites `file:line` or a measured number, in the Item or Why cell (no extra column). A bug or security finding not reproduced (by a failing test or a command's output) is marked _(hypothesis)_ in its Item cell. Performance findings come only from a measurement: build output sizes, or a fresh Playwright context on production (first visit, so the intro plays). Chrome's LCP ignores the intro overlay, so the intro doesn't show up in LCP. The intro plays for every first-time visitor, search referrals included (owner, 2026-11-22): don't propose skipping it.
+Every finding cites `file:line` or a measured number, in the Item or Why cell (no extra column). A bug or security finding not reproduced (by a failing test or a command's output) is marked _(hypothesis)_ in its Item cell. Performance findings come only from a measurement: build output sizes, or a fresh Playwright context on production (first visit, so the intro plays). Chrome's LCP ignores the intro overlay, so the intro doesn't show up in LCP. The intro plays for every first-time visitor, search referrals included: don't propose skipping it.
 
-Check the live output, not only the code, when production is reachable: `curl https://rozsoshnykh.no/robots.txt`, sitemap.xml, response headers and meta robots. The live robots.txt is `app/robots.ts` plus Cloudflare's managed block (`docs/cloudflare-security.md`, "AI bots"): training crawlers (GPTBot, ClaudeBot, Google-Extended) are disallowed, search bots (OAI-SearchBot, PerplexityBot) are allowed, by design — don't flag it.
+Check the live output, not only the code, when production is reachable: `curl https://rozsoshnykh.no/robots.txt`, sitemap.xml, response headers and meta robots. The live robots.txt is `app/robots.ts` plus Cloudflare's managed block (the zone's AI-bot policy, `zone-rules.yml`): training crawlers (GPTBot, ClaudeBot, Google-Extended) are disallowed, search bots (OAI-SearchBot, PerplexityBot) are allowed, by design — don't flag it.
 
 ## Workflow
 
@@ -108,7 +108,7 @@ Use exactly this shape (markdown, no extra prose around it):
 <same table shape>
 
 ### Launch gate (only while robots.index is false)
-- [ ] <step> (owner)
+- [ ] <step> (manual)
 
 ### Out of scope / rejected
 - <thing the user might expect, with a one-line reason it's not on the list>

@@ -22,7 +22,7 @@ function formatTime(lang: Lang, iso?: string): string {
 
 // Under each uptime bar. Quiet by default — «Siste 149 sjekker» — because a
 // count of old, single failed checks read as an alarm on a service that is
-// up (by design, `docs/decisions.md`). Two additions:
+// up (by design). Two additions:
 // - while the service is down, when that began — the one fact the red row
 //   doesn't already say;
 // - for screen readers only, how many checks failed: the bar is colour and

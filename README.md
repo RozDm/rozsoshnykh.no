@@ -1,60 +1,56 @@
 # rozsoshnykh.no
 
-Portfolio and blog of Dmytro Rozsoshnykh (sysadmin / DevOps, Norway), live at
-https://rozsoshnykh.no. Norwegian (`nb-NO`) at the root, English (`en-GB`, see
-`INTL_LOCALE` in `lib/shared/i18n.ts`) twin under `/en/`. Written almost
-entirely in sessions with Claude Code, and set up so such a session can change
-the site and ship it. Dmytro sets the direction and the rules and answers for
-every change, so the commits are in Dmytro's name; the sessions write the code
-and ship it through CI, smoke tests and automatic rollback. Code and docs are
-English.
+[![Deploy](https://github.com/RozDm/rozsoshnykh.no/actions/workflows/deploy.yml/badge.svg)](https://github.com/RozDm/rozsoshnykh.no/actions/workflows/deploy.yml)
 
-**Stack:** Next.js 16 static export (App Router, React 19, TypeScript,
-Tailwind v4) on Cloudflare Workers static assets, plus a small Worker for
-`/api/*` (D1, KV, Analytics Engine, Email Routing, Turnstile), all on the free
-plan.
+Source of [rozsoshnykh.no](https://rozsoshnykh.no), the personal site and blog
+of Dmytro Rozsoshnykh, systems administrator and DevOps engineer in Norway.
+Norwegian at the root, English under [`/en/`](https://rozsoshnykh.no/en/).
 
-## Run, test, deploy
+## Stack
 
-```
+- **Site:** Next.js 16 static export (App Router, React 19, TypeScript),
+  Tailwind CSS v4, a Markdown blog with build-time code highlighting.
+- **Hosting:** Cloudflare Workers static assets; a small Worker serves
+  `/api/*` only (D1, KV, Analytics Engine, Email Routing, Turnstile). Free plan.
+- **Security:** a hash-based CSP per page, HSTS preload, the WAF rule and zone
+  settings as code, DNSSEC, DMARC `p=reject`, MTA-STS.
+- **Delivery:** GitHub Actions: lint, type-check, unit and browser tests, CSP
+  and WAF checks on every pull request; deploys with smoke tests and automatic
+  rollback; an uptime watchdog outside Cloudflare.
+
+## Development
+
+Node.js as pinned in `.nvmrc`.
+
+```bash
 npm ci
-npm run dev        # Next dev server (pages only; /api/* is not served)
-npm run check      # format + lint + typecheck + tests; must pass before a PR
+npm run dev        # dev server (pages only; /api/* is not served)
+npm run check      # format, lint, type-check, tests
 npm run build      # static export to out/
-npm start          # serve out/ (scripts/serve-out.mjs; PORT, default 4173); needs a build
-npm run test:e2e   # Playwright; needs a build with
+npm start          # serve out/ locally (after a build)
+npm run test:e2e   # Playwright, against a build made with
                    # NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA
 ```
 
-Deploy: PR → `check` (CI) → squash auto-merge → `deploy.yml` (build, secrets,
-`wrangler deploy`, `scripts/smoke.sh`; a red smoke rolls back). Don't deploy by
-hand from a sandbox; `npm run deploy` is for a machine with `wrangler login`.
+## How it is built
 
-## Docs
+The site is developed with AI coding agents (Claude Code). I set the direction,
+the architecture and the rules, and I am responsible for every change; the
+agents write most of the code within those rules, and nothing stays in
+production without passing CI, the smoke tests and automatic rollback. Their
+instructions are part of the repository: `CLAUDE.md` (one per area) and
+`.claude/` (skills, hooks, permissions).
+
+## Documentation
 
 - [`ARCHITECTURE.md`](ARCHITECTURE.md): how the pieces fit, what each directory
-  owns, where the rules live.
-- `CLAUDE.md` (and one per area): the working rules for agents and people.
-- `docs/`: `decisions.md` (the owner's standing decisions), `history.md`
-  (incidents behind the rules), `gotchas.md` (root config),
-  `cloudflare-security.md` (the zone).
-- `docs/reference/` (`worker`, `frontend`, `ci`, `app`): the detail behind each
-  area's `CLAUDE.md`.
-- `node scripts/check-docs.mjs --map` prints the module map (path and purpose).
-
-## Use it as a template
-
-Fork it, then replace the personal parts: `lib/shared/site.ts`, `data/`,
-`content/`, the privacy pages in `app/`, and `CONTACT_ADDRESS` in
-`lib/shared/contact.ts`. The domain is also written out in
-`public/.well-known/security.txt`, `public/_headers` (`Reporting-Endpoints`),
-`.github/workflows/status-watchdog.yml`, `.github/workflows/zone-rules.yml`, and
-`wrangler.jsonc` (ids, routes and custom domains). Secrets and the zone setup
-are described in `.github/CLAUDE.md` and `docs/cloudflare-security.md`. Start
-with `robots.index: false` until you want to be found.
+  owns.
+- [`docs/`](docs): root-config gotchas and per-area reference (Worker, front
+  end, CI, app).
+- [`.github/SECURITY.md`](.github/SECURITY.md): reporting a vulnerability.
 
 ## Licence
 
-The code is MIT (`LICENSE`). The posts under `content/`, the images and the
-personal texts (name, bio, privacy notices) are (c) Dmytro Rozsoshnykh, all
+The code is [MIT](LICENSE). The posts under `content/`, the images and the
+personal texts (name, bio, privacy notices) are © Dmytro Rozsoshnykh, all
 rights reserved.

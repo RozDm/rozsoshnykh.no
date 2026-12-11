@@ -1,10 +1,10 @@
-# Dependabot: one monthly batch per ecosystem (on the 1st; was weekly), so a
-# normal month brings one to three PRs. Security updates come as soon as an
-# advisory appears, whatever the schedule. A Dependabot PR is never merged:
-# every change has one accountable author, so ci.yml's `authors` keeps `check`
-# red on it. A session redoes the bump from main as the owner's commits (the
-# lockfile, the regenerated types and the CI image tag/digest change together
-# in one commit), and Dependabot then closes its PR (docs/reference/ci.md).
+# Dependabot: one monthly batch per ecosystem (on the 1st), so a normal month
+# brings one to three PRs. Security updates come as soon as an advisory
+# appears, whatever the schedule. A Dependabot PR is never merged: every
+# change has one author, so ci.yml's `authors` keeps `check` red on it. The
+# bump is redone from main as the maintainer's commit (the lockfile, the
+# regenerated types and the CI image tag/digest change together), and
+# Dependabot then closes its PR (docs/reference/ci.md).
 version: 2
 updates:
   - package-ecosystem: npm
@@ -43,7 +43,7 @@ updates:
         applies-to: security-updates
         patterns: ['*']
     ignore:
-      # Majors are migrations, done by hand in a session, never a monthly bump:
+      # Majors are migrations, done by hand, never a monthly bump:
       # eslint 10 (the React plugin eslint-config-next pulls in isn't
       # ESLint-10-ready, see docs/gotchas.md), typescript 7, next 17 / react 20 with
       # @types/react* and eslint-config-next, @types/node past the .nvmrc
