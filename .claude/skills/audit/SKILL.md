@@ -22,6 +22,7 @@ Look for:
 - **Performance**: initial JS, image weight, RSC/Server Component opportunities, dynamic-import candidates, font/CSS payload. Only from a measurement (see Evidence).
 - **Correctness**: dead code, stale comments, drift between docs and code, broken types, untested paths.
 - **Modernization**: Next 16, React 19, TypeScript 6 features actually used; obsolete patterns; dependencies a major behind.
+- **Dependency advisories**: `npm audit --omit=dev` (what ships) and `npm audit` (dev tools), reported apart. Per advisory: direct or transitive, whether its path runs here (CI, deploy and sessions run Linux; no check runs on Windows, owner 2026-12-11; jobs that read secrets install with `--ignore-scripts`), and the open Dependabot PR that covers it, if any. The fix is a session's bump from `main`, never a merge of Dependabot's PR (`.github/CLAUDE.md`), or an `overrides` entry when a parent pins the vulnerable version (`docs/gotchas.md`).
 - **SEO**: the technical checks (canonicals, sitemap/robots, JSON-LD, OG images, hreflang) plus the goal fit below.
 - **Accessibility** (universell utforming is a signal Norwegian employers notice): axe-core through the `browser-check` skill; the keyboard path (intro skippable by key, visible focus); contrast in both themes; `lang` on `/en/` pages; alt text.
 - **Content and conversion**: thin prose on the home page (one hero paragraph, the rest widgets); no clear CTA or availability line; post cadence and topic clusters; internal links from posts to home and contact. Facts about the owner's experience come only from the owner — never write or invent them. An experience section and a case-study post about the site are the owner's to bring later (2026-11-22): don't raise them.
@@ -59,14 +60,14 @@ Read `docs/decisions.md` first and the root `CLAUDE.md` Hard rules: the owner's 
 
 ## Evidence
 
-Every finding cites `file:line` or a measured number, in the Item or Why cell (no extra column). Performance findings come only from a measurement: build output sizes, or a fresh Playwright context on production (first visit, so the intro plays). Chrome's LCP ignores the intro overlay, so the intro doesn't show up in LCP. The intro plays for every first-time visitor, search referrals included (owner, 2026-11-22): don't propose skipping it.
+Every finding cites `file:line` or a measured number, in the Item or Why cell (no extra column). A bug or security finding not reproduced (by a failing test or a command's output) is marked _(hypothesis)_ in its Item cell. Performance findings come only from a measurement: build output sizes, or a fresh Playwright context on production (first visit, so the intro plays). Chrome's LCP ignores the intro overlay, so the intro doesn't show up in LCP. The intro plays for every first-time visitor, search referrals included (owner, 2026-11-22): don't propose skipping it.
 
 Check the live output, not only the code, when production is reachable: `curl https://rozsoshnykh.no/robots.txt`, sitemap.xml, response headers and meta robots. The live robots.txt is `app/robots.ts` plus Cloudflare's managed block (`docs/cloudflare-security.md`, "AI bots"): training crawlers (GPTBot, ClaudeBot, Google-Extended) are disallowed, search bots (OAI-SearchBot, PerplexityBot) are allowed, by design — don't flag it.
 
 ## Workflow
 
 1. **Survey first, read second.** Use `Glob`/`Grep` to map the codebase, then `Read` only files where a finding looks plausible. Don't read every file.
-2. **Measure.** Build output sizes, `curl` of the live files, axe through `browser-check`, a fresh Playwright context for timings. A claim without a number or a `file:line` isn't a finding yet.
+2. **Measure.** Build output sizes, `curl` of the live files, axe through `browser-check`, a fresh Playwright context for timings, `npm audit` (prod and dev apart). Keep each command and its result for "Checks run". A claim without a number or a `file:line` isn't a finding yet.
 3. **For each potential finding**, ask: is it real (not a stale assumption from earlier sessions), is it within scope (the hard constraints above), is the fix cheap relative to the win?
 4. **Group findings into priority tiers.** Use the rubric below — be honest about risk.
 5. **Produce the report** in the exact format below. No preamble, no follow-up offer to implement — the user will pick.
@@ -111,6 +112,12 @@ Use exactly this shape (markdown, no extra prose around it):
 
 ### Out of scope / rejected
 - <thing the user might expect, with a one-line reason it's not on the list>
+
+### Checks run
+- `<command>` → <result>
+
+### Not verified
+- <what, and the access it would need: Cloudflare dashboard, D1 data, Email Routing…>
 ```
 
 Always list as rejected, unless something changed: llms.txt (no measurable effect on search); a page per city (doorway pages, against Google's spam policies); bought links or link schemes; keyword stuffing; paid SEO tools.
